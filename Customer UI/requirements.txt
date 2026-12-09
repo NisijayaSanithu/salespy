@@ -1,0 +1,10 @@
+Flask>=3.0
+python-dotenv
+PyMySQL>=1.1
+cryptography
+Flask-Limiter
+pandas
+openpyxl
+xlrd
+python-docx
+google-genai

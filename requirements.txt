@@ -1,0 +1,9 @@
+Flask
+python-dotenv
+PyMySQL
+cryptography
+Flask-Limiter
+gunicorn
+pandas
+openpyxl
+google-genai

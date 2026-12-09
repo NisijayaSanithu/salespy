@@ -1,0 +1,4 @@
+Flask>=3.0
+python-dotenv
+PyMySQL>=1.1
+cryptography

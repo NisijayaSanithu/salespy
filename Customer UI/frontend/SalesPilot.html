@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesPilot | Retail Sales Analysis &amp; Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .brand-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+    .recover-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(248, 250, 252, 0.96);
+    }
+    .recover-box h3 { margin: 0 0 6px; font-size: 1rem; }
+    .recover-box p { margin: 0 0 12px; font-size: 0.875rem; color: #475569; }
+    .recover-box [hidden] { display: none !important; }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="SalesPilot home">
+        <img class="brand-logo-img" src="logo.png" alt="SalesPilot Logo">
+        <span>
+          <span class="brand-name">SalesPilot</span><br>
+          <span class="brand-sub">RETAIL SALES ANALYSIS &amp; MANAGEMENT</span>
+        </span>
+      </a>
+      <nav class="nav-center" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-login" href="#login">Login</a>
+        <a class="nav-register" href="#register">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Portal Header -->
+  <header class="portal-header">
+    <div class="portal-nav">
+      <a class="brand" href="#home" aria-label="SalesPilot home">
+        <img class="brand-logo-img" src="logo.png" alt="SalesPilot Logo">
+        <span>
+          <span class="brand-name">SalesPilot</span><br>
+          <span class="brand-sub">BUSINESS CUSTOMER PORTAL</span>
+        </span>
+      </a>
+      <div class="portal-links">
+        <a class="back-link" href="#home">← Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <div id="home" class="home-view">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">✧ Built for Small &amp; Medium Retail Businesses</div>
+            <h1 class="hero-anim">
+              <span class="phrase-primary">Understand Your Business.</span>
+              <span class="phrase-secondary">Make Smarter Decisions.</span>
+            </h1>
+            <p class="lead">
+              Retail Sales Analysis &amp; Management System helps independent shops and growing SMEs capture daily sales from handwritten ledgers, invoices, or manual entry—turning everyday transactions into clear business insights.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#register">Register Your Business&nbsp; →</a>
+              <a class="btn" href="#login">Login</a>
+            </div>
+            <div class="checks">
+              <span>Isolated business workspaces</span>
+              <span>Review &amp; edit before saving</span>
+              <span>Monthly firm &amp; AI extraction</span>
+            </div>
+          </div>
+
+          <div class="preview-wrap">
+            <div class="preview" aria-label="Sample business snapshot illustration">
+              <div class="preview-top">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="pill">Sample Business Snapshot</span>
+              </div>
+              <div class="preview-body">
+                <div class="metrics">
+                  <div class="metric"><small>MONTHLY SALES</small><strong>LKR 2.48M</strong></div>
+                  <div class="metric"><small>GROSS PROFIT</small><strong>LKR 965K</strong></div>
+                  <div class="metric"><small>STOCK HEALTH</small><strong>94%</strong></div>
+                </div>
+                <div class="chart">
+                  <span class="bar" style="height:43%"></span>
+                  <span class="bar" style="height:60%"></span>
+                  <span class="bar" style="height:54%"></span>
+                  <span class="bar" style="height:77%"></span>
+                  <span class="bar" style="height:70%"></span>
+                  <span class="bar" style="height:94%"></span>
+                </div>
+                <div class="notice">
+                  <span>AI Extraction Preview: Sales records parsed</span>
+                  <span>Ready to Verify</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="features">
+        <div class="container">
+          <div class="section-head">
+            <div class="kicker">CORE PLATFORM CAPABILITIES</div>
+            <h2>Everything an SME retailer needs in one workspace</h2>
+            <p>Designed to replace scattered notebooks and spreadsheets with structured sales capture, stock visibility, and executive analytics.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature reveal">
+              <div class="feature-icon">▥</div>
+              <h3>Sales &amp; Purchase Tracking</h3>
+              <p>Record daily unit sales and purchase costs per business and month—with transaction totals calculated for you.</p>
+            </article>
+            <article class="feature reveal">
+              <div class="feature-icon">⬡</div>
+              <h3>Multi-Business Isolation</h3>
+              <p>Manage separate businesses under distinct phone numbers, emails, and store addresses with strict uniqueness checks.</p>
+            </article>
+            <article class="feature reveal">
+              <div class="feature-icon">✧</div>
+              <h3>AI Data Extraction</h3>
+              <p>Upload sales books, invoices, and receipts, then review extracted columns and months before confirming.</p>
+            </article>
+            <article class="feature reveal">
+              <div class="feature-icon">▥</div>
+              <h3>Business Analytics</h3>
+              <p>Prepare structured monthly records per firm for reporting and Microsoft Power BI analysis.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content about" id="about">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <div class="kicker">ABOUT THE SYSTEM</div>
+            <h2>Bridging everyday shopkeeping with commercial analytics</h2>
+            <p>Many small and medium retailers still track daily transactions in handwritten books or spreadsheets. SalesPilot provides a simple way to submit sales and purchase records, review extracted information, and build a consistent dataset for better business decisions.</p>
+            <a class="btn primary" href="#register">Get Started Free</a>
+          </div>
+          <div class="steps">
+            <article class="step reveal">
+              <span class="number">1</span>
+              <div>
+                <h3>Capture Sales Anywhere</h3>
+                <p>Submit information through manual forms or upload invoices, receipts, and sales records.</p>
+              </div>
+            </article>
+            <article class="step reveal">
+              <span class="number">2</span>
+              <div>
+                <h3>Verify &amp; Correct Before Saving</h3>
+                <p>Review extracted product names, quantities, dates/months, and prices before confirming the records.</p>
+              </div>
+            </article>
+            <article class="step reveal">
+              <span class="number">3</span>
+              <div>
+                <h3>Prepare Data for Analysis</h3>
+                <p>Keep structured business and monthly records ready for reporting and Power BI analysis.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container footer-stack">
+          <p class="footer-copy">© 2026 SALESPILOT RETAIL ANALYTICS. All Rights Reserved.</p>
+          <div class="footer-meta">
+            <a href="#privacy">Privacy Policy</a>
+            <span class="dot-sep">•</span>
+            <a href="#terms">Terms &amp; Conditions</a>
+            <span class="dot-sep">•</span>
+            <a href="#features">Analytics Guide</a>
+            <span class="dot-sep">•</span>
+            <a href="#register">SME Support</a>
+            <span class="dot-sep">•</span>
+            <span>Built for <strong>SalesPilot Retail Suite</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <section class="auth" id="login">
+      <div class="auth-ring">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <a class="selected" href="#login">Business Login</a>
+            <a href="#register">Register Business</a>
+          </div>
+          <span class="auth-tag">Retail Business Portal</span>
+          <h2>Sign in to your business</h2>
+          <p class="auth-desc">Access your isolated business account to submit sales and monitor performance.</p>
+          <form novalidate>
+            <div class="field full">
+              <label for="login-identifier">Email or Phone Number</label>
+              <input id="login-identifier" type="text" placeholder="owner@store.com or +94712345678" autocomplete="username">
+            </div>
+            <div class="field full">
+              <label for="login-pass">Password</label>
+              <input id="login-pass" type="password" placeholder="Enter your password" autocomplete="current-password">
+            </div>
+            <button class="btn primary submit" type="submit" id="login-submit-btn">Sign In to My Portal</button>
+            <p class="form-note status-msg field full" id="login-status" aria-live="polite"></p>
+          </form>
+
+          <p class="form-note">
+            <button type="button" class="link-btn" id="toggle-recover-btn">Forgot password? Recover account</button>
+            · New to SalesPilot? <a href="#register">Register your business</a>.
+          </p>
+
+          <div class="recover-box" id="recover-password-box" hidden>
+            <h3>Password Recovery</h3>
+            <p id="recover-intro">Step 1: enter your registered phone number or email. We will send a 6-digit verification code to the email on your account.</p>
+
+            <form id="recover-request-form" novalidate>
+              <div class="field full">
+                <label for="recover-identifier">Registered Phone or Email</label>
+                <input id="recover-identifier" type="text" placeholder="+94712345678 or owner@store.com" autocomplete="username">
+              </div>
+              <button class="btn primary submit" type="submit" id="recover-send-btn">Send Verification Code</button>
+              <p class="form-note status-msg field full" id="recover-request-status" aria-live="polite"></p>
+            </form>
+
+            <form id="recover-reset-form" novalidate hidden>
+              <div class="field full">
+                <label for="recover-otp">Verification Code</label>
+                <input id="recover-otp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">
+              </div>
+              <div class="field full">
+                <label for="recover-new-pass">New Password</label>
+                <input id="recover-new-pass" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+              </div>
+              <div class="field full">
+                <label for="recover-confirm-pass">Confirm New Password</label>
+                <input id="recover-confirm-pass" type="password" placeholder="Re-enter new password" autocomplete="new-password">
+              </div>
+              <button class="btn primary submit" type="submit">Verify &amp; Reset Password</button>
+              <p class="form-note status-msg field full" id="recover-status" aria-live="polite"></p>
+              <p class="form-note field full">
+                Did not get the code? <button type="button" class="link-btn" id="recover-resend-btn">Send again</button>
+                · <button type="button" class="link-btn" id="recover-change-btn">Use a different phone/email</button>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER VIEW -->
+    <section class="auth" id="register">
+      <div class="auth-ring">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <a href="#login">Business Login</a>
+            <a class="selected" href="#register">Register Business</a>
+          </div>
+          <span class="auth-tag">New SME Onboarding</span>
+          <h2>Register your retail business</h2>
+          <p class="auth-desc">Owner/business names can be shared across outlets, while phone, email, and store address must be unique.</p>
+          <form novalidate>
+            <div class="field">
+              <label for="firm">Business Name</label>
+              <input id="firm" type="text" placeholder="e.g., Harbor Fresh Grocers">
+            </div>
+            <div class="field">
+              <label for="owner">Owner Name</label>
+              <input id="owner" type="text" placeholder="e.g., Maya Lin">
+            </div>
+            <div class="field">
+              <label for="gender">Owner Gender</label>
+              <select id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say" selected>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="type">Business Category</label>
+              <select id="type">
+                <option selected>Grocery &amp; Organic</option>
+                <option>Clothing &amp; Fashion</option>
+                <option>Electronics</option>
+                <option>Pharmacy</option>
+                <option value="Other Retail">Other Retail</option>
+              </select>
+            </div>
+            <div class="field full" id="other-category-field" style="display: none;">
+              <label for="other-category">Specify Other Category</label>
+              <input id="other-category" type="text" placeholder="Type your business category">
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number (Unique)</label>
+              <input id="phone" type="tel" value="+94" placeholder="+94712345678" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="email">Business Email (Unique, needed for password recovery)</label>
+              <input id="email" type="email" placeholder="owner@store.com" required>
+            </div>
+            <div class="field full">
+              <label for="address">Store Address (Unique)</label>
+              <input id="address" type="text" placeholder="Street address and suite/city">
+            </div>
+            <div class="field full">
+              <label for="password">Password</label>
+              <input id="password" type="password" placeholder="At least 8 characters">
+            </div>
+
+            <div class="commission-notice">
+              <strong>Monthly Platform Commission Notice:</strong> By registering with SalesPilot, you agree to a <strong><span id="reg-commission-pct">2</span>% monthly platform commission</strong> on recorded monthly sales. You can settle monthly commissions via Online Card Payment or Bank Slip upload inside the <strong>Payments</strong> tab of your portal.
+              <br>
+              <strong>Your registration fee is free.</strong>
+              <br>
+              Thank you for registering with us.
+            </div>
+
+            <button class="btn primary submit" type="submit">Create Business Account</button>
+            <p class="form-note status-msg field full" id="register-status" aria-live="polite"></p>
+          </form>
+          <p class="form-note">Already registered? <a href="#login">Sign in to your business</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY VIEW -->
+    <section class="legal-page-section" id="privacy">
+      <div class="container">
+        <article class="legal-doc-card">
+          <span class="legal-badge">SalesPilot Legal &amp; Compliance</span>
+          <h1>Privacy Policy</h1>
+          <p class="legal-updated">Last updated: December 2026</p>
+          <h2>1. Business &amp; Account Information</h2>
+          <p>SalesPilot collects business registration details—such as business name, owner name, gender, retail category, contact details, and store address—solely to provision and maintain your isolated retail workspace.</p>
+          <h2>2. Sales Records, Invoices &amp; AI Extraction</h2>
+          <p>Sales entries, purchases, receipts, invoices, and stock figures you enter or upload are mapped to structured columns and reporting months for your review before saving.</p>
+          <h2>3. Workspace Isolation &amp; Security</h2>
+          <p>Each registered business operates within an isolated workspace with unique contact/address rules so records remain separated across accounts.</p>
+          <div class="legal-doc-actions">
+            <a class="btn primary" href="#home">← Back to SalesPilot Home</a>
+            <a class="btn" href="#terms">Read Terms &amp; Conditions →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS VIEW -->
+    <section class="legal-page-section" id="terms">
+      <div class="container">
+        <article class="legal-doc-card">
+          <span class="legal-badge">SalesPilot Legal &amp; Compliance</span>
+          <h1>Terms &amp; Conditions</h1>
+          <p class="legal-updated">Last updated: December 2026</p>
+          <h2>1. Acceptance of Terms &amp; Platform Commission</h2>
+          <p>By accessing or using SalesPilot Retail Sales Analysis &amp; Management, you agree to use the platform lawfully and settle the <span id="terms-commission-pct">2</span>% monthly platform commission on recorded monthly sales via the Payments tab.</p>
+          <h2>2. User Verification of Extracted Data</h2>
+          <p>Automated extraction from handwritten ledgers, invoices, and receipts assists data entry, but you are responsible for reviewing dates/months, quantities, unit prices, and totals before saving records.</p>
+          <div class="legal-doc-actions">
+            <a class="btn primary" href="#home">← Back to SalesPilot Home</a>
+            <a class="btn" href="#privacy">Read Privacy Policy →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const items = document.querySelectorAll(
+        "#features .section-head, #features .feature.reveal, #about .about-copy, #about .step.reveal"
+      );
+      if (items.length && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              entry.target.classList.toggle("in-view", entry.isIntersecting);
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -30px 0px" }
+        );
+        items.forEach((el) => observer.observe(el));
+      }
+
+      const regCommissionEl = document.getElementById("reg-commission-pct");
+      const termsCommissionEl = document.getElementById("terms-commission-pct");
+      async function syncRegistrationCommissionRate() {
+        try {
+          const res = await fetch("/api/public/commission-rate", {
+            headers: { "Accept": "application/json" },
+            cache: "no-store",
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data.ok && data.commission_rate_pct !== undefined && data.commission_rate_pct !== null) {
+            const pctStr = String(data.commission_rate_pct);
+            if (regCommissionEl) regCommissionEl.textContent = pctStr;
+            if (termsCommissionEl) termsCommissionEl.textContent = pctStr;
+          }
+        } catch (_err) {
+          // Keep default fallback text
+        }
+      }
+      syncRegistrationCommissionRate();
+      window.addEventListener("hashchange", () => {
+        if (window.location.hash === "#register" || window.location.hash === "#terms") {
+          syncRegistrationCommissionRate();
+        }
+      });
+
+      const categorySelect = document.getElementById("type");
+      const otherField = document.getElementById("other-category-field");
+      const otherInput = document.getElementById("other-category");
+      if (categorySelect && otherField) {
+        const toggleOtherCategory = () => {
+          const isOther = categorySelect.value === "Other Retail";
+          otherField.style.display = isOther ? "flex" : "none";
+          if (!isOther && otherInput) otherInput.value = "";
+        };
+        categorySelect.addEventListener("change", toggleOtherCategory);
+        toggleOtherCategory();
+      }
+
+      const phoneInput = document.getElementById("phone");
+      const PHONE_PREFIX = "+94";
+      function formatLockedPhone(rawValue) {
+        let digits = (rawValue || "").replace(/\D/g, "");
+        if (digits.startsWith("0094")) digits = digits.slice(4);
+        else if (digits.startsWith("94")) digits = digits.slice(2);
+        else if (digits.startsWith("0")) digits = digits.slice(1);
+        return PHONE_PREFIX + digits.slice(0, 9);
+      }
+
+      if (phoneInput) {
+        phoneInput.value = formatLockedPhone(phoneInput.value);
+        phoneInput.addEventListener("input", () => { phoneInput.value = formatLockedPhone(phoneInput.value); });
+        phoneInput.addEventListener("keydown", (e) => {
+          const pos = phoneInput.selectionStart ?? 0;
+          const end = phoneInput.selectionEnd ?? 0;
+          if ((e.key === "Backspace" && pos <= PHONE_PREFIX.length && end <= PHONE_PREFIX.length) ||
+              (e.key === "Delete" && pos < PHONE_PREFIX.length)) {
+            e.preventDefault();
+          }
+        });
+        phoneInput.addEventListener("focus", () => {
+          if (!phoneInput.value.startsWith(PHONE_PREFIX)) phoneInput.value = PHONE_PREFIX;
+        });
+      }
+
+      function setStatusMessage(el, message, type) {
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove("status-success", "status-error");
+        if (type === "success") el.classList.add("status-success");
+        else if (type === "error") el.classList.add("status-error");
+      }
+
+      function startCountdown(statusEl, btnEl, seconds, prefixText) {
+        let secs = Number(seconds || 60);
+        if (btnEl) btnEl.disabled = true;
+        const tick = () => {
+          if (secs <= 0) {
+            if (btnEl) btnEl.disabled = false;
+            setStatusMessage(statusEl, "You can try again now.", null);
+            return;
+          }
+          statusEl.className = "form-note status-msg field full status-error";
+          statusEl.innerHTML = `${prefixText} <span class="timer-badge">Wait ${secs}s</span>`;
+          secs--;
+          setTimeout(tick, 1000);
+        };
+        tick();
+      }
+
+      const loginForm = document.querySelector("#login form");
+      const loginStatus = document.getElementById("login-status");
+      const loginPassInput = document.getElementById("login-pass");
+      const loginSubmitBtn = document.getElementById("login-submit-btn");
+
+      if (loginForm) {
+        loginForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          setStatusMessage(loginStatus, "", null);
+          const password = loginPassInput ? loginPassInput.value : "";
+          if (password.length < 8) {
+            setStatusMessage(loginStatus, "Password must be at least 8 digits/characters.", "error");
+            return;
+          }
+          setStatusMessage(loginStatus, "Signing in...", null);
+          try {
+            const res = await fetch("/api/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                identifier: document.getElementById("login-identifier").value,
+                password,
+              }),
+            });
+            const result = await res.json().catch(() => ({}));
+            if (res.ok) {
+              setStatusMessage(loginStatus, result.message, "success");
+              window.location.href = result.redirect_url || "/dashboard";
+            } else if (res.status === 429) {
+              startCountdown(loginStatus, loginSubmitBtn, result.retry_after || 60, "Too many login attempts.");
+            } else {
+              setStatusMessage(loginStatus, result.message || "Invalid email/phone number or password.", "error");
+            }
+          } catch (err) {
+            setStatusMessage(loginStatus, "Network error while signing in.", "error");
+          }
+        });
+      }
+
+      const toggleRecoverBtn = document.getElementById("toggle-recover-btn");
+      const recoverBox = document.getElementById("recover-password-box");
+      if (toggleRecoverBtn && recoverBox) {
+        toggleRecoverBtn.addEventListener("click", () => {
+          recoverBox.hidden = !recoverBox.hidden;
+          if (!recoverBox.hidden) setStatusMessage(loginStatus, "", null);
+        });
+      }
+
+      const recoverRequestForm = document.getElementById("recover-request-form");
+      const recoverResetForm = document.getElementById("recover-reset-form");
+      const recoverRequestStatus = document.getElementById("recover-request-status");
+      const recoverStatus = document.getElementById("recover-status");
+      const recoverIntro = document.getElementById("recover-intro");
+      const recoverIdentifierInput = document.getElementById("recover-identifier");
+      const recoverOtpInput = document.getElementById("recover-otp");
+      const recoverSendBtn = document.getElementById("recover-send-btn");
+      const loginIdentifierInput = document.getElementById("login-identifier");
+      const INTRO_STEP1 = "Step 1: enter your registered phone number or email. We will send a 6-digit verification code to the email on your account.";
+      const INTRO_STEP2 = "Step 2: enter the verification code and choose a new password.";
+      let recoverIdentifier = "";
+
+      function resetRecoverFlow() {
+        if (recoverRequestForm) recoverRequestForm.reset();
+        if (recoverResetForm) recoverResetForm.reset();
+        if (recoverRequestForm) recoverRequestForm.hidden = false;
+        if (recoverResetForm) recoverResetForm.hidden = true;
+        if (recoverIntro) recoverIntro.textContent = INTRO_STEP1;
+        setStatusMessage(recoverRequestStatus, "", null);
+        setStatusMessage(recoverStatus, "", null);
+        recoverIdentifier = "";
+      }
+
+      function goToLogin(message, identifier) {
+        if (recoverBox) recoverBox.hidden = true;
+        resetRecoverFlow();
+        if (loginIdentifierInput && identifier) loginIdentifierInput.value = identifier;
+        if (loginPassInput) loginPassInput.value = "";
+        setStatusMessage(loginStatus, message, "success");
+        window.location.hash = "#login";
+        setTimeout(() => { if (loginPassInput) loginPassInput.focus(); }, 50);
+      }
+
+      async function requestRecoveryCode(identifier, statusEl, btnEl) {
+        setStatusMessage(statusEl, "Sending verification code...", null);
+        try {
+          const res = await fetch("/api/recover/request", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ identifier }),
+          });
+          const result = await res.json().catch(() => ({}));
+          if (res.ok) {
+            recoverIdentifier = identifier;
+            recoverRequestForm.hidden = true;
+            recoverResetForm.hidden = false;
+            recoverIntro.textContent = INTRO_STEP2;
+            setStatusMessage(recoverStatus, result.message, "success");
+            if (recoverOtpInput) recoverOtpInput.focus();
+          } else if (res.status === 429) {
+            startCountdown(statusEl, btnEl, result.retry_after || 60, "Please wait before requesting another code.");
+          } else {
+            setStatusMessage(statusEl, result.message || "Could not send the verification code.", "error");
+          }
+        } catch (err) {
+          setStatusMessage(statusEl, "Network error while sending the code.", "error");
+        }
+      }
+
+      if (recoverRequestForm) {
+        recoverRequestForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const identifier = recoverIdentifierInput.value.trim();
+          if (!identifier) {
+            setStatusMessage(recoverRequestStatus, "Please enter your registered phone number or email.", "error");
+            return;
+          }
+          requestRecoveryCode(identifier, recoverRequestStatus, recoverSendBtn);
+        });
+      }
+
+      const recoverResendBtn = document.getElementById("recover-resend-btn");
+      if (recoverResendBtn) {
+        recoverResendBtn.addEventListener("click", () => {
+          if (recoverIdentifier) requestRecoveryCode(recoverIdentifier, recoverStatus, recoverResendBtn);
+        });
+      }
+
+      const recoverChangeBtn = document.getElementById("recover-change-btn");
+      if (recoverChangeBtn) {
+        recoverChangeBtn.addEventListener("click", () => resetRecoverFlow());
+      }
+
+      if (recoverResetForm) {
+        recoverResetForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const otp = recoverOtpInput.value.trim();
+          const newPass = document.getElementById("recover-new-pass").value;
+          const confirmPass = document.getElementById("recover-confirm-pass").value;
+          if (!/^\d{6}$/.test(otp)) {
+            setStatusMessage(recoverStatus, "Enter the 6-digit verification code.", "error");
+            return;
+          }
+          if (newPass.length < 8) {
+            setStatusMessage(recoverStatus, "New password must be at least 8 characters.", "error");
+            return;
+          }
+          if (newPass !== confirmPass) {
+            setStatusMessage(recoverStatus, "New password and confirm password do not match.", "error");
+            return;
+          }
+          setStatusMessage(recoverStatus, "Verifying and updating password...", null);
+          try {
+            const res = await fetch("/api/recover/reset", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                identifier: recoverIdentifier,
+                otp,
+                new_password: newPass,
+                confirm_password: confirmPass,
+              }),
+            });
+            const result = await res.json().catch(() => ({}));
+            if (res.ok) {
+              const idForLogin = recoverIdentifier;
+              setStatusMessage(recoverStatus, result.message, "success");
+              setTimeout(() => goToLogin("Password updated. Please sign in with your new password.", idForLogin), 1200);
+            } else {
+              setStatusMessage(recoverStatus, result.message || "Could not reset password.", "error");
+            }
+          } catch (err) {
+            setStatusMessage(recoverStatus, "Network error while resetting password.", "error");
+          }
+        });
+      }
+
+      const registerForm = document.querySelector("#register form");
+      const registerStatus = document.getElementById("register-status");
+      const registerPassInput = document.getElementById("password");
+
+      if (registerForm) {
+        registerForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          setStatusMessage(registerStatus, "", null);
+          const password = registerPassInput ? registerPassInput.value : "";
+          if (password.length < 8) {
+            setStatusMessage(registerStatus, "Password must be at least 8 digits/characters.", "error");
+            return;
+          }
+          setStatusMessage(registerStatus, "Creating account...", null);
+          try {
+            const res = await fetch("/api/register", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                business_name: document.getElementById("firm").value,
+                owner_name: document.getElementById("owner").value,
+                gender: document.getElementById("gender").value,
+                category: document.getElementById("type").value,
+                other_category: document.getElementById("other-category").value,
+                phone: phoneInput ? formatLockedPhone(phoneInput.value) : "",
+                store_address: document.getElementById("address").value,
+                email: document.getElementById("email").value,
+                password,
+              }),
+            });
+            const result = await res.json().catch(() => ({}));
+            if (res.ok) {
+              const biz = result.business || {};
+              const idForLogin = biz.email || biz.phone || "";
+              setStatusMessage(registerStatus, result.message, "success");
+              registerForm.reset();
+              if (phoneInput) phoneInput.value = PHONE_PREFIX;
+              setTimeout(() => {
+                setStatusMessage(registerStatus, "", null);
+                goToLogin("Account created. Please sign in to continue.", idForLogin);
+              }, 1200);
+            } else {
+              setStatusMessage(registerStatus, result.message || "Could not create account.", "error");
+            }
+          } catch (err) {
+            setStatusMessage(registerStatus, "Network error while registering.", "error");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

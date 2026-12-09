@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesPilot | Admin Panel Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/admin.css?v=20261208_6">
+</head>
+<body class="login-page-shell portal-auth-bg">
+
+  <header class="login-topbar">
+    <a class="login-brand" href="/admin">
+      <img class="login-brand-logo" src="/logo.png" alt="SalesPilot Logo" onerror="this.style.display='none'">
+      <span>
+        <span class="login-brand-name">Sales<span class="brand-flow-accent">Pilot</span></span>
+        <span class="login-brand-sub">ADMIN LOGIN PORTAL</span>
+      </span>
+    </a>
+  </header>
+
+  <main class="login-center">
+    <div class="login-ring">
+    <section class="login-box-card">
+      <div class="login-top-row">
+        <span class="login-pill-badge">Protected Admin Access</span>
+        <span class="login-mode-note">Email &amp; Password</span>
+      </div>
+
+      <h1 class="login-heading">Admin Panel Login</h1>
+      <p class="login-desc">Sign in with your administrator email and password to monitor registered businesses, monthly platform commissions, and system activity.</p>
+
+      <form id="admin-login-form" novalidate>
+        <div class="login-field">
+          <label for="admin-email">Admin Email</label>
+          <input id="admin-email" class="login-input" type="email" placeholder="admin@salespilot.lk" autocomplete="username" required>
+        </div>
+
+        <div class="login-field">
+          <label for="admin-password">Password</label>
+          <div class="login-input-wrap">
+            <input id="admin-password" class="login-input" type="password" placeholder="Enter administrator password" autocomplete="current-password" style="padding-right:56px;" required>
+            <button type="button" class="login-toggle-btn" id="toggle-pw-btn">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-submit-btn" id="admin-submit-btn">Sign In to Admin Panel</button>
+        <div class="login-status" id="admin-login-status" aria-live="polite"></div>
+      </form>
+
+      <div class="login-foot">Authenticated directly via the SalesPilot Operations. All rights reserved.</div>
+    </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("admin-login-form");
+      const emailInput = document.getElementById("admin-email");
+      const passInput = document.getElementById("admin-password");
+      const toggleBtn = document.getElementById("toggle-pw-btn");
+      const submitBtn = document.getElementById("admin-submit-btn");
+      const statusBox = document.getElementById("admin-login-status");
+
+      toggleBtn.addEventListener("click", () => {
+        const isPw = passInput.type === "password";
+        passInput.type = isPw ? "text" : "password";
+        toggleBtn.textContent = isPw ? "Hide" : "Show";
+      });
+
+      function showStatus(msg, type) {
+        statusBox.textContent = msg;
+        statusBox.className = "login-status show " + type;
+      }
+
+      let lockTimer = null;
+
+      function startCountdown(seconds) {
+        const end = Date.now() + seconds * 1000;
+        clearInterval(lockTimer);
+        const tick = () => {
+          const left = Math.ceil((end - Date.now()) / 1000);
+          if (left <= 0) {
+            clearInterval(lockTimer);
+            submitBtn.disabled = false;
+            showStatus("You can try signing in again.", "success");
+            return;
+          }
+          submitBtn.disabled = true;
+          const mm = String(Math.floor(left / 60)).padStart(2, "0");
+          const ss = String(left % 60).padStart(2, "0");
+          showStatus(`Too many wrong attempts. Try again in ${mm}:${ss}`, "error");
+        };
+        tick();
+        lockTimer = setInterval(tick, 1000);
+      }
+
+      // keep the timer visible if the page is refreshed while locked
+      fetch("/api/admin/login-status")
+        .then((r) => r.json())
+        .then((d) => { if (d.retry_after) startCountdown(d.retry_after); })
+        .catch(() => {});
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = passInput.value;
+        if (!email || !password) {
+          showStatus("Please enter both your administrator email and password.", "error");
+          return;
+        }
+        submitBtn.disabled = true;
+        statusBox.className = "login-status";
+        try {
+          const res = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            showStatus(data.message || "Signed in. Redirecting...", "success");
+            window.location.href = data.redirect_url || "/admin/dashboard";
+          } else if (data.retry_after) {
+            startCountdown(data.retry_after);
+          } else {
+            showStatus(data.message || "Invalid administrator email or password.", "error");
+            submitBtn.disabled = false;
+          }
+        } catch (err) {
+          showStatus("Network error while connecting to Admin server.", "error");
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

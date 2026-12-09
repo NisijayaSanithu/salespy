@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesPilot | Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="/admin.css?v=20261208_8">
+</head>
+<body class="admin-body">
+
+  <header class="admin-topbar">
+    <div class="admin-brand-col">
+      <a class="admin-brand" href="/admin">
+        <span class="admin-logo-box">
+          <img class="admin-logo-img" src="/logo.png" alt="SalesPilot Logo" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="admin-brand-title">Sales<span class="brand-flow-accent">Pilot</span></span>
+          <span class="admin-brand-sub">ADMIN CONSOLE</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="admin-topbar-main">
+      <div class="admin-topbar-heading" id="admin-page-title">Overview</div>
+      <div class="admin-topbar-right">
+        <button type="button" class="bell-btn" id="notif-bell-btn" title="Notifications">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="bell-count" id="notif-bell-count" hidden>0</span>
+        </button>
+
+        <div class="notif-popover" id="notif-popover" hidden>
+          <div class="notif-popover-head">
+            <strong id="notif-popover-title">Notifications</strong>
+            <button type="button" class="btn-sm" id="close-notif-popover">Close</button>
+          </div>
+          <div id="notif-popover-body">Loading...</div>
+        </div>
+
+        <span class="live-pill"><span class="live-dot"></span> Live Data</span>
+        <div class="live-clock-box" id="admin-clock">Loading...</div>
+        <span class="admin-mode-badge">Admin Mode</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="sidebar-label">ADMINISTRATION</div>
+        <nav class="admin-nav">
+          <button type="button" class="admin-nav-btn active" data-panel="overview"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button>
+          <button type="button" class="admin-nav-btn" data-panel="businesses"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M15 9h3a1 1 0 0 1 1 1v11"/><path d="M8.5 7h3M8.5 11h3M8.5 15h3"/></svg><span>Registered Businesses</span></button>
+          <button type="button" class="admin-nav-btn" data-panel="payments" id="nav-payments-btn">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19"/></svg><span>Payments &amp; Mail</span>
+            <span class="nav-badge" id="pending-slips-badge" hidden>0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-panel="settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="pbi-sidebar-btn admin-nav-btn" data-panel="powerbi" id="open-admin-pbi">
+          <span>Power BI Report</span>
+          <span>↗</span>
+        </button>
+        <div class="admin-profile-card">
+          <strong>Project Team Admin</strong>
+          <span id="admin-email-label">admin@salespilot.lk</span>
+        </div>
+        <button type="button" class="signout-btn" id="admin-signout-btn">Sign Out</button>
+        <div class="sidebar-rights">© 2026 SalesPilot · All Rights Reserved</div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- 1. OVERVIEW -->
+      <section class="admin-panel active" id="panel-overview">
+        <div class="panel-header-row">
+          <div>
+            <h1 class="panel-title">Admin Overview</h1>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="admin-card" style="margin-bottom:0;">
+            <span class="kpi-kicker">Total Registered Businesses</span>
+            <span class="kpi-value" id="kpi-total-biz">0</span>
+            <span class="kpi-sub">Across retail SME categories</span>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:0;">
+            <span class="kpi-kicker">Active Businesses</span>
+            <span class="kpi-value" id="kpi-active-biz">0</span>
+            <span class="kpi-sub" id="kpi-active-sub">Active in 2026-12 · 0 inactive, 0 suspended</span>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:0;">
+            <span class="kpi-kicker">Platform Commissions (Rs.)</span>
+            <span class="kpi-value blue" id="kpi-commission-earned">Rs. 0.00</span>
+            <span class="kpi-sub" id="kpi-comm-sub">From 0 paying businesses · 2% rate</span>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="chart-header-bar">
+            <div>
+              <h3 style="margin:0;font-size:1.05rem;">Monthly Platform Commissions (Rs.)</h3>
+              <p class="panel-sub" style="margin-top:2px;">Year <span id="chart-year-label">2026</span> · Click any month bar to filter the business table below</p>
+            </div>
+            <div class="toolbar-row" style="margin-bottom:0;">
+              <label for="overview-year-select" style="font-size:0.82rem;font-weight:600;color:#475569;">Year:</label>
+              <select id="overview-year-select" class="admin-select" style="min-width:85px;"></select>
+              <label for="overview-month-select" style="font-size:0.82rem;font-weight:600;color:#475569;">Filter Month:</label>
+              <input type="month" id="overview-month-select" class="admin-input" style="min-width:145px;">
+              <button type="button" class="btn-sm" id="overview-all-months-btn">All Months</button>
+            </div>
+          </div>
+
+          <div class="chart-stage">
+            <svg id="commission-trend-svg" viewBox="0 0 1200 150" preserveAspectRatio="none" style="position:absolute;left:16px;right:16px;top:44px;width:calc(100% - 32px);height:135px;pointer-events:none;z-index:3;"></svg>
+            <div class="chart-bars" id="monthly-chart"></div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="panel-header-row" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;font-size:1.05rem;">Business Monthly Performance</h3>
+              <p class="panel-sub" id="perf-table-sub" style="margin-top:2px;">Showing all months across registered businesses</p>
+            </div>
+            <span class="status-badge soft-info" id="perf-biz-count">0 businesses</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>DATE</th>
+                  <th>BUSINESS NAME</th>
+                  <th>SALES THAT MONTH (RS.)</th>
+                  <th>PROFIT (RS.)</th>
+                  <th>BUSINESS CATEGORY</th>
+                </tr>
+              </thead>
+              <tbody id="perf-tbody">
+                <tr><td colspan="5">Loading performance...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REGISTERED BUSINESSES -->
+      <section class="admin-panel" id="panel-businesses">
+        <div class="panel-header-row">
+          <div>
+            <h1 class="panel-title">Registered Businesses Directory</h1>
+            <p class="panel-sub">Monitor registered SME accounts, suspend/activate access, and inspect monthly activity.</p>
+          </div>
+          <span class="status-badge active" id="biz-count-badge">0 Registered SMEs</span>
+        </div>
+
+        <div class="admin-card">
+          <div class="toolbar-row">
+            <input type="text" id="biz-search" class="admin-input" placeholder="Search business, owner, email or phone">
+            <select id="biz-status-filter" class="admin-select">
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Business Name</th>
+                  <th>Owner Name</th>
+                  <th>Business Category</th>
+                  <th>Registration Date</th>
+                  <th>Account Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="businesses-tbody">
+                <tr><td colspan="6">Loading businesses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PAYMENTS & MAIL -->
+      <section class="admin-panel" id="panel-payments">
+        <div class="panel-header-row">
+          <div>
+            <h1 class="panel-title">Payments &amp; Customer Notifications</h1>
+            <p class="panel-sub">Verify bank slips (stored on Cloudinary), filter by month or year, and email businesses.</p>
+          </div>
+          <div class="toolbar-row" style="margin-bottom:0;">
+            <label for="pay-filter-month" style="font-size:0.84rem;font-weight:700;">Month:</label>
+            <input type="month" id="pay-filter-month" class="admin-input" style="min-width:155px;">
+            <label for="pay-filter-year" style="font-size:0.84rem;font-weight:700;">Year:</label>
+            <select id="pay-filter-year" class="admin-select">
+              <option value="">All Years</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+            <button type="button" class="btn-sm" id="pay-clear-filter">All Records</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="margin:0 0 12px;">Commission Payment Records</h3>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Business</th>
+                  <th>Month</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Slip / Ref</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody">
+                <tr><td colspan="7">Loading payments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mail-grid">
+          <div class="admin-card" style="margin-bottom:0;">
+            <h3 style="margin:0 0 10px;">Unpaid Commission Alert (<span id="unpaid-list-month"></span>)</h3>
+            <p style="margin:0 0 12px;font-size:0.82rem;color:#64748b;">Businesses with unpaid commission for the selected month. Click a row to fill the mail form.</p>
+            <div id="unpaid-businesses-list">Loading...</div>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:0;">
+            <h3 style="margin:0 0 12px;">Send Email to Business</h3>
+            <form id="admin-mail-form">
+              <div class="field-col">
+                <label for="mail-to">Recipient Email</label>
+                <input type="email" id="mail-to" class="admin-input" style="min-width:0;width:100%;" placeholder="owner@business.lk" required>
+              </div>
+              <div class="field-col">
+                <label for="mail-subject">Subject</label>
+                <input type="text" id="mail-subject" class="admin-input" style="min-width:0;width:100%;" placeholder="SalesPilot Commission Notice" required>
+              </div>
+              <div class="field-col">
+                <label for="mail-body">Message</label>
+                <textarea id="mail-body" placeholder="Write your message here..." required></textarea>
+              </div>
+              <div class="field-col">
+                <label for="mail-file">Attachment (optional: PDF, JPG or PNG, up to 4 MB)</label>
+                <input type="file" id="mail-file" class="admin-input" style="min-width:0;width:100%;" accept=".pdf,.jpg,.jpeg,.png">
+              </div>
+              <button type="submit" class="btn-sm primary" style="padding:9px 18px;">Send Email</button>
+              <div class="feedback-msg" id="mail-feedback"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SETTINGS -->
+      <section class="admin-panel" id="panel-settings">
+        <div class="panel-header-row">
+          <div>
+            <h1 class="panel-title">Platform Settings</h1>
+            <p class="panel-sub">Configure commission rate, notifications, and connected cloud services.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="admin-card" style="margin-bottom:0;">
+            <h3 style="margin:0 0 12px;">Commission Rate Configuration</h3>
+            <p style="margin:0 0 14px;font-size:0.84rem;color:#64748b;">
+              Changing the commission percentage updates calculations across Admin and Customer portals and can notify businesses by email.
+            </p>
+            <form id="commission-form">
+              <div class="field-col">
+                <label for="setting-commission-pct">Platform Commission Rate (%)</label>
+                <input type="number" id="setting-commission-pct" class="admin-input" style="min-width:0;width:100%;" step="0.01" min="0" max="100" required>
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;margin-bottom:14px;cursor:pointer;">
+                <input type="checkbox" id="setting-notify-customers" checked>
+                <span>Inform registered businesses by email when rate changes</span>
+              </label>
+              <button type="submit" class="btn-sm primary" style="padding:9px 18px;">Save &amp; Apply Rate</button>
+              <div class="feedback-msg" id="commission-feedback"></div>
+            </form>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:0;">
+            <h3 style="margin:0 0 12px;">Platform Configuration</h3>
+            <div class="live-mode-banner">
+              <strong>Live Production Mode:</strong> SalesPilot Admin Console is connected directly to your Python Flask backend and Aiven MySQL database.
+            </div>
+            <div class="cfg-row"><span>Signed-in Admin</span><strong id="cfg-admin-email">admin@salespilot.lk</strong></div>
+            <div class="cfg-row"><span>Platform Commission Rate</span><strong id="cfg-comm-rate">2%</strong></div>
+            <div class="cfg-row"><span>Active Business Rule</span><strong>Last login in current month</strong></div>
+            <div class="cfg-row"><span>Database</span><strong id="cfg-db-name">Aiven MySQL (defaultdb)</strong></div>
+            <div class="cfg-row"><span>Bank Slip Storage</span><strong id="cfg-slip-store">Cloudinary</strong></div>
+            <div class="cfg-row"><span>Power BI Admin Report</span><strong id="cfg-pbi">Not connected</strong></div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="panel-header-row" style="margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;">Project Administration Team</h3>
+              <p class="panel-sub" style="margin-top:2px;">Four-member SalesPilot project administration roster</p>
+            </div>
+            <span class="status-badge active">4 Admins</span>
+          </div>
+          <div class="team-row"><div><strong>Member 1</strong><span>Lead Systems Architect</span></div><span class="team-email-pill">member1@salespilot.lk</span></div>
+          <div class="team-row"><div><strong>Member 2</strong><span>Analytics &amp; Power BI Lead</span></div><span class="team-email-pill">member2@salespilot.lk</span></div>
+          <div class="team-row"><div><strong>Member 3</strong><span>AI Extraction &amp; Backend Lead</span></div><span class="team-email-pill">member3@salespilot.lk</span></div>
+          <div class="team-row"><div><strong>Member 4</strong><span>UI/UX &amp; Quality Assurance</span></div><span class="team-email-pill">member4@salespilot.lk</span></div>
+        </div>
+      </section>
+
+      <!-- 5. POWER BI REPORT (EMBEDDED IN SAME TAB) -->
+      <section class="admin-panel" id="panel-powerbi">
+        <div class="panel-header-row">
+          <div>
+            <h1 class="panel-title">Power BI Executive Analytics</h1>
+            <p class="panel-sub">Interactive SalesPilot admin report embedded in the same tab.</p>
+          </div>
+          <button type="button" class="btn-sm primary" id="open-admin-pbi-external" style="padding:9px 18px;">
+            Open in New Tab ↗
+          </button>
+        </div>
+
+        <div class="admin-card" style="padding:0;overflow:hidden;height:calc(100vh - 175px);min-height:620px;">
+          <iframe
+            id="admin-pbi-iframe"
+            title="SalesPilot Admin Power BI Report"
+            src=""
+            style="width:100%;height:100%;border:0;display:block;"
+            allowfullscreen="true">
+          </iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Business Detail Modal -->
+  <div class="modal-backdrop-wrap" id="biz-detail-modal" hidden>
+    <div class="modal-bg" data-close-biz-modal></div>
+    <div class="modal-box">
+      <div class="modal-top-bar">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;" id="detail-biz-title">Business Details</h2>
+          <p class="panel-sub" style="margin-top:2px;" id="detail-biz-cat"></p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <label for="detail-status-select" style="font-size:0.8rem;font-weight:700;color:#475569;">Account Status:</label>
+          <select id="detail-status-select" class="admin-select" style="height:34px;min-width:120px;">
+            <option value="Active">Active</option>
+            <option value="Suspended">Suspended</option>
+          </select>
+          <button type="button" class="btn-sm" data-close-biz-modal>×</button>
+        </div>
+      </div>
+
+      <div class="detail-grid" id="detail-biz-meta"></div>
+
+      <div class="feedback-msg" id="detail-status-msg" style="margin-bottom:14px;"></div>
+
+      <div style="display:flex;align-items:center;justify-content:flex-end;margin-top:6px;">
+        <button type="button" class="btn-sm primary" id="btn-email-biz">Email Business</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const fmtMoney = (n) => "Rs. " + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtShort = (n) => {
+        const v = Number(n || 0);
+        if (v >= 1000000) return (v / 1000000).toFixed(1) + "M";
+        if (v >= 1000) return (v / 1000).toFixed(1) + "k";
+        return v > 0 ? v.toFixed(0) : "0";
+      };
+      const jsonHeaders = { "Content-Type": "application/json", "Accept": "application/json" };
+
+      const DEFAULT_PBI_URL = "https://app.powerbi.com/reportEmbed?reportId=6213634d-0851-4a4a-b105-763465361f00&autoAuth=true&ctid=44e3cf94-19c9-4e32-96c3-14f5bf01391a&actionBarEnabled=true&filterPaneEnabled=false&navContentPaneEnabled=false";
+
+      const now = new Date();
+      const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const yearSelect = document.getElementById("overview-year-select");
+      for (let y = now.getFullYear(); y >= 2024; y--) {
+        const opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = String(y);
+        yearSelect.appendChild(opt);
+      }
+
+      document.getElementById("pay-filter-month").value = currentMonth;
+      document.getElementById("unpaid-list-month").textContent = currentMonth;
+
+      const dismissedKeys = new Set(JSON.parse(localStorage.getItem("sp_dismissed_alerts") || "[]"));
+      const sentMailIds = new Set(JSON.parse(localStorage.getItem("sp_sent_mail_ids") || "[]"));
+      let pendingMailPaymentId = null;
+      let selectedChartMonth = "";
+      let powerBiUrl = DEFAULT_PBI_URL;
+      let sessionReadyPromise = null;
+
+      function saveDismissed() {
+        localStorage.setItem("sp_dismissed_alerts", JSON.stringify(Array.from(dismissedKeys)));
+      }
+      function saveSentMail() {
+        localStorage.setItem("sp_sent_mail_ids", JSON.stringify(Array.from(sentMailIds)));
+      }
+
+      function formatPowerBiCleanUrl(rawUrl) {
+        const base = (rawUrl || DEFAULT_PBI_URL).trim();
+        let u = base;
+        if (!u.includes("filterPaneEnabled=")) {
+          u += (u.includes("?") ? "&" : "?") + "filterPaneEnabled=false";
+        }
+        if (!u.includes("navContentPaneEnabled=")) {
+          u += "&navContentPaneEnabled=false";
+        }
+        return u;
+      }
+
+      function tickClock() {
+        const d = new Date();
+        document.getElementById("admin-clock").textContent =
+          d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }) +
+          " | " +
+          d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      const PANEL_TITLES = {
+        overview: "Overview",
+        businesses: "Registered Businesses",
+        payments: "Payments & Mail",
+        settings: "Platform Settings",
+        powerbi: "Power BI Report",
+      };
+
+      async function switchPanel(name) {
+        document.querySelectorAll(".admin-nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.panel === name));
+        document.querySelectorAll(".admin-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${name}`));
+        document.getElementById("admin-page-title").textContent = PANEL_TITLES[name] || "Overview";
+        if (name === "overview") loadOverview();
+        if (name === "businesses") loadBusinesses();
+        if (name === "payments") { loadPayments(); loadNotifications(); }
+        if (name === "settings") loadSettings();
+        if (name === "powerbi") {
+          if (sessionReadyPromise) await sessionReadyPromise;
+          const frame = document.getElementById("admin-pbi-iframe");
+          const cleanUrl = formatPowerBiCleanUrl(powerBiUrl || DEFAULT_PBI_URL);
+          if (frame && frame.src !== cleanUrl) {
+            frame.src = cleanUrl;
+          }
+        }
+      }
+
+      document.querySelectorAll(".admin-nav-btn").forEach((b) => b.addEventListener("click", () => switchPanel(b.dataset.panel)));
+
+      document.getElementById("open-admin-pbi-external").addEventListener("click", () => {
+        window.open(formatPowerBiCleanUrl(powerBiUrl || DEFAULT_PBI_URL), "_blank", "noopener");
+      });
+
+      const popover = document.getElementById("notif-popover");
+      document.getElementById("notif-bell-btn").addEventListener("click", () => {
+        popover.hidden = !popover.hidden;
+        if (!popover.hidden) loadNotifications();
+      });
+      document.getElementById("close-notif-popover").addEventListener("click", () => { popover.hidden = true; });
+
+      async function loadNotifications() {
+        const m = document.getElementById("pay-filter-month").value || currentMonth;
+        document.getElementById("unpaid-list-month").textContent = m;
+        document.getElementById("notif-popover-title").textContent = `Notifications (${m})`;
+
+        const [unpaidRes, slipsRes] = await Promise.all([
+          fetch(`/api/admin/payments/unpaid-alert?month=${encodeURIComponent(m)}`, { headers: { "Accept": "application/json" } }),
+          fetch(`/api/admin/payments?month=${encodeURIComponent(m)}`, { headers: { "Accept": "application/json" } }),
+        ]);
+
+        const unpaidList = unpaidRes.ok ? ((await unpaidRes.json()).unpaid || []) : [];
+        const allMonthPays = slipsRes.ok ? ((await slipsRes.json()).payments || []) : [];
+        const pendingSlips = allMonthPays.filter((p) => p.payment_type === "Bank Slip" && p.status === "Pending");
+
+        const tabBox = document.getElementById("unpaid-businesses-list");
+        tabBox.innerHTML = unpaidList.length ? unpaidList.map((u) => {
+          const amt = Number(u.unpaid_amount || 0);
+          return `
+            <div class="notif-item" data-fill-email="${esc(u.email)}" data-fill-biz="${esc(u.business_name)}" data-fill-amt="${amt}">
+              <strong>${esc(u.business_name)} (${esc(u.owner_name)})</strong>
+              <span>${esc(u.email)}</span>
+              <span class="tag-unpaid">Unpaid Due: ${fmtMoney(amt)} (${esc(u.month)})</span>
+            </div>
+          `;
+        }).join("") : `<div style="font-size:0.84rem;color:#15803d;font-weight:600;">All businesses have settled commission for ${esc(m)}.</div>`;
+
+        const alerts = [];
+        unpaidList.forEach((u) => {
+          const key = `unpaid:${u.month}:${u.business_id}`;
+          if (!dismissedKeys.has(key)) {
+            alerts.push({
+              key,
+              kind: "unpaid",
+              title: `${u.business_name} (${u.owner_name})`,
+              sub: u.email,
+              tag: `Unpaid Commission: ${fmtMoney(u.unpaid_amount)} (${u.month})`,
+              email: u.email,
+              biz: u.business_name,
+              amt: u.unpaid_amount,
+            });
+          }
+        });
+        pendingSlips.forEach((s) => {
+          const key = `slip:${s.id}`;
+          if (!dismissedKeys.has(key)) {
+            alerts.push({
+              key,
+              kind: "slip",
+              title: `Incoming Slip — ${s.business_name}`,
+              sub: `${s.email || "No email"} · ${fmtMoney(s.amount)} (${s.payment_month})`,
+              tag: "Pending Slip Verification",
+              email: s.email,
+              biz: s.business_name,
+              amt: s.amount,
+            });
+          }
+        });
+
+        const badge = document.getElementById("notif-bell-count");
+        badge.textContent = String(alerts.length);
+        badge.hidden = alerts.length === 0;
+
+        document.getElementById("nav-payments-btn").classList.toggle("alert-blink", alerts.length > 0);
+
+        const popBody = document.getElementById("notif-popover-body");
+        if (!alerts.length) {
+          popBody.innerHTML = `<div style="font-size:0.83rem;color:#64748b;">No active notifications.</div>`;
+          return;
+        }
+        popBody.innerHTML = alerts.map((a) => `
+          <div class="notif-item" data-alert-key="${esc(a.key)}" data-alert-kind="${a.kind}" data-fill-email="${esc(a.email || "")}" data-fill-biz="${esc(a.biz || "")}" data-fill-amt="${a.amt || 0}">
+            <strong>${esc(a.title)}</strong>
+            <span>${esc(a.sub)}</span>
+            <span class="${a.kind === "slip" ? "tag-slip" : "tag-unpaid"}">${esc(a.tag)}</span>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("notif-popover-body").addEventListener("click", (e) => {
+        const item = e.target.closest("[data-alert-key]");
+        if (!item) return;
+        dismissedKeys.add(item.dataset.alertKey);
+        saveDismissed();
+        popover.hidden = true;
+        switchPanel("payments");
+        loadNotifications();
+        if (item.dataset.alertKind === "unpaid" && item.dataset.fillEmail && item.dataset.fillEmail !== "No email") {
+          document.getElementById("mail-to").value = item.dataset.fillEmail;
+          document.getElementById("mail-subject").value = `Commission Payment Reminder — ${item.dataset.fillBiz}`;
+          document.getElementById("mail-body").value = `Dear ${item.dataset.fillBiz},\n\nYour pending commission balance is Rs. ${Number(item.dataset.fillAmt).toLocaleString("en-US", { minimumFractionDigits: 2 })}.\n\nSalesPilot Admin`;
+        }
+      });
+
+      document.getElementById("unpaid-businesses-list").addEventListener("click", (e) => {
+        const item = e.target.closest("[data-fill-email]");
+        if (!item || !item.dataset.fillEmail || item.dataset.fillEmail === "No email") return;
+        pendingMailPaymentId = null;
+        document.getElementById("mail-to").value = item.dataset.fillEmail;
+        document.getElementById("mail-subject").value = `Commission Payment Reminder — ${item.dataset.fillBiz}`;
+        document.getElementById("mail-body").value = `Dear ${item.dataset.fillBiz},\n\nYour pending commission balance is Rs. ${Number(item.dataset.fillAmt).toLocaleString("en-US", { minimumFractionDigits: 2 })}.\n\nSalesPilot Admin`;
+        document.getElementById("mail-to").scrollIntoView({ behavior: "smooth" });
+      });
+
+      const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      async function loadOverview() {
+        const y = yearSelect.value || String(now.getFullYear());
+        document.getElementById("chart-year-label").textContent = y;
+
+        const [ovRes, bizRes] = await Promise.all([
+          fetch(`/api/admin/overview?year=${encodeURIComponent(y)}`, { headers: { "Accept": "application/json" } }),
+          fetch(`/api/admin/businesses`, { headers: { "Accept": "application/json" } }),
+        ]);
+
+        if (ovRes.status === 401) { window.location.href = "/admin"; return; }
+        const d = await ovRes.json();
+        const bizList = bizRes.ok ? ((await bizRes.json()).businesses || []) : [];
+        if (!d.ok) return;
+
+        const pct = d.commission_rate_pct ?? 2;
+        const totalBiz = d.total_businesses || 0;
+        const activeBiz = d.active_businesses || 0;
+        const suspendedBiz = bizList.filter((b) => b.account_status === "Suspended").length;
+        const inactiveBiz = Math.max(totalBiz - activeBiz - suspendedBiz, 0);
+
+        document.getElementById("kpi-total-biz").textContent = totalBiz;
+        document.getElementById("kpi-active-biz").textContent = activeBiz;
+        document.getElementById("kpi-active-sub").textContent = `Active in ${currentMonth} · ${inactiveBiz} inactive, ${suspendedBiz} suspended`;
+        document.getElementById("kpi-commission-earned").textContent = fmtMoney(d.commission_total);
+        document.getElementById("kpi-comm-sub").textContent = `From ${activeBiz} paying businesses · ${pct}% rate`;
+
+        const pBadge = document.getElementById("pending-slips-badge");
+        pBadge.textContent = String(d.pending_slips || 0);
+        pBadge.hidden = !(d.pending_slips > 0);
+
+        const rawSeries = d.monthly_series || [];
+        const mapByMonth = {};
+        rawSeries.forEach((x) => { mapByMonth[x.month] = x; });
+
+        const all12 = [];
+        for (let i = 1; i <= 12; i++) {
+          const mKey = `${y}-${String(i).padStart(2, "0")}`;
+          const item = mapByMonth[mKey] || { month: mKey, sales: 0, purchases: 0, commission: 0 };
+          all12.push({
+            month: mKey,
+            label: `${MONTH_SHORT[i - 1]} ${y.slice(2)}`,
+            sales: Number(item.sales || 0),
+            purchases: Number(item.purchases || 0),
+            commission: Number(item.commission || 0),
+          });
+        }
+
+        const activeFilterMonth = selectedChartMonth || document.getElementById("overview-month-select").value || "";
+        const maxComm = Math.max(...all12.map((x) => x.commission), 1);
+
+        document.getElementById("monthly-chart").innerHTML = all12.map((x) => {
+          const h = Math.max(Math.round((x.commission / maxComm) * 125), 3);
+          const dim = activeFilterMonth && x.month !== activeFilterMonth ? "opacity:0.35;" : "";
+          return (
+            '<div class="chart-col" data-chart-month="' + esc(x.month) + '" style="cursor:pointer;' + dim + '" title="' + esc(x.label) + ': ' + fmtMoney(x.commission) + '">' +
+              '<span class="chart-val-top">' + fmtShort(x.commission) + '</span>' +
+              '<span class="bar-comm-single" style="height:' + h + 'px;"></span>' +
+              '<span class="chart-lbl">' + esc(x.label) + '</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        const svg = document.getElementById("commission-trend-svg");
+        const step = 1200 / 12;
+        const pts = all12.map((x, idx) => {
+          const h = Math.max(Math.round((x.commission / maxComm) * 115), 4);
+          const cx = Math.round(step * idx + step / 2);
+          const cy = Math.round(135 - h);
+          return `${cx},${cy}`;
+        });
+        svg.innerHTML = `<polyline fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />`;
+
+        const perfBody = document.getElementById("perf-tbody");
+        const shownDate = activeFilterMonth ? `${activeFilterMonth}-01` : `${currentMonth}-07`;
+        document.getElementById("perf-table-sub").textContent = activeFilterMonth
+          ? `Filtered for month ${activeFilterMonth}`
+          : "Showing all months across registered businesses";
+        document.getElementById("perf-biz-count").textContent = `${bizList.length} businesses`;
+
+        perfBody.innerHTML = bizList.length ? bizList.map((b) => {
+          const sVal = Number(b.current_month_sales || 0);
+          const pVal = Number(b.current_month_purchases || 0);
+          const profit = Math.max(sVal - pVal, 0);
+          return `
+            <tr>
+              <td>${esc(shownDate)}</td>
+              <td><strong>${esc(b.business_name)}</strong></td>
+              <td>${fmtMoney(sVal)}</td>
+              <td>${fmtMoney(profit)}</td>
+              <td>${esc(b.category)}</td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="5">No businesses found.</td></tr>`;
+      }
+
+      document.getElementById("monthly-chart").addEventListener("click", (e) => {
+        const col = e.target.closest("[data-chart-month]");
+        if (!col) return;
+        const m = col.dataset.chartMonth;
+        selectedChartMonth = selectedChartMonth === m ? "" : m;
+        document.getElementById("overview-month-select").value = selectedChartMonth;
+        loadOverview();
+      });
+
+      yearSelect.addEventListener("change", () => { selectedChartMonth = ""; loadOverview(); });
+      document.getElementById("overview-month-select").addEventListener("change", (e) => {
+        selectedChartMonth = e.target.value;
+        loadOverview();
+      });
+      document.getElementById("overview-all-months-btn").addEventListener("click", () => {
+        selectedChartMonth = "";
+        document.getElementById("overview-month-select").value = "";
+        loadOverview();
+      });
+
+      let currentDetailBizId = null;
+      let currentDetailBizEmail = "";
+
+      async function loadBusinesses() {
+        const search = document.getElementById("biz-search").value.trim();
+        const status = document.getElementById("biz-status-filter").value;
+        const res = await fetch(`/api/admin/businesses?search=${encodeURIComponent(search)}&status=${encodeURIComponent(status)}`, { headers: { "Accept": "application/json" } });
+        if (!res.ok) return;
+        const d = await res.json();
+        const list = d.businesses || [];
+        document.getElementById("biz-count-badge").textContent = `${list.length} Registered SMEs`;
+
+        document.getElementById("businesses-tbody").innerHTML = list.length ? list.map((b) => `
+          <tr>
+            <td><strong>${esc(b.business_name)}</strong><br><span style="font-size:0.78rem;color:#64748b;">${esc(b.email || b.phone)}</span></td>
+            <td>${esc(b.owner_name)}</td>
+            <td>${esc(b.category)}</td>
+            <td>${esc(b.created_at)}</td>
+            <td><span class="status-badge ${esc(b.account_status.toLowerCase())}">${esc(b.account_status)}</span></td>
+            <td><button type="button" class="btn-sm" data-view-biz="${b.id}">View Details</button></td>
+          </tr>
+        `).join("") : `<tr><td colspan="6">No businesses found.</td></tr>`;
+      }
+
+      document.getElementById("biz-search").addEventListener("input", loadBusinesses);
+      document.getElementById("biz-status-filter").addEventListener("change", loadBusinesses);
+
+      document.getElementById("businesses-tbody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-view-biz]");
+        if (!btn) return;
+        const id = btn.dataset.viewBiz;
+        const res = await fetch(`/api/admin/businesses/${id}`, { headers: { "Accept": "application/json" } });
+        if (!res.ok) return;
+        const d = await res.json();
+        const b = d.business;
+        currentDetailBizId = b.id;
+        currentDetailBizEmail = b.email || "";
+
+        const stMsg = document.getElementById("detail-status-msg");
+        stMsg.className = "feedback-msg";
+        stMsg.textContent = "";
+
+        document.getElementById("detail-biz-title").textContent = `${b.business_name} — Business Details`;
+        document.getElementById("detail-biz-cat").textContent = `${b.owner_name} · ${b.category}`;
+        document.getElementById("detail-status-select").value = b.account_status || "Active";
+
+        document.getElementById("detail-biz-meta").innerHTML = `
+          <div><span class="detail-field-label">GENDER</span><span class="detail-field-val">${esc(b.gender)}</span></div>
+          <div><span class="detail-field-label">PHONE NUMBER</span><span class="detail-field-val">${esc(b.phone)}</span></div>
+          <div><span class="detail-field-label">EMAIL ADDRESS</span><span class="detail-field-val">${esc(b.email || "—")}</span></div>
+          <div><span class="detail-field-label">STORE ADDRESS</span><span class="detail-field-val">${esc(b.store_address)}</span></div>
+          <div><span class="detail-field-label">REGISTRATION DATE</span><span class="detail-field-val">${esc(b.created_at)}</span></div>
+          <div><span class="detail-field-label">LAST LOGIN</span><span class="detail-field-val">${esc(b.last_login_at)}</span></div>
+        `;
+
+        document.getElementById("biz-detail-modal").hidden = false;
+      });
+
+      document.getElementById("detail-status-select").addEventListener("change", async (e) => {
+        if (!currentDetailBizId) return;
+        const status = e.target.value;
+        const stMsg = document.getElementById("detail-status-msg");
+        const res = await fetch(`/api/admin/businesses/${currentDetailBizId}/status`, {
+          method: "PUT", headers: jsonHeaders, body: JSON.stringify({ status }),
+        });
+        if (res.ok) {
+          stMsg.className = `feedback-msg show ${status === "Suspended" ? "err" : "ok"}`;
+          stMsg.textContent = status === "Suspended"
+            ? "Account status set to Suspended. Access is now blocked."
+            : "Account status set to Active. Access is enabled.";
+          loadBusinesses();
+          loadOverview();
+        }
+      });
+
+      document.querySelectorAll("[data-close-biz-modal]").forEach((el) => {
+        el.addEventListener("click", () => { document.getElementById("biz-detail-modal").hidden = true; });
+      });
+
+      document.getElementById("btn-email-biz").addEventListener("click", () => {
+        document.getElementById("biz-detail-modal").hidden = true;
+        switchPanel("payments");
+        if (currentDetailBizEmail) document.getElementById("mail-to").value = currentDetailBizEmail;
+      });
+
+      async function loadPayments() {
+        const m = document.getElementById("pay-filter-month").value.trim();
+        const y = document.getElementById("pay-filter-year").value.trim();
+        const params = new URLSearchParams();
+        if (m) params.set("month", m);
+        else if (y) params.set("year", y);
+
+        const res = await fetch(`/api/admin/payments?${params.toString()}`, { headers: { "Accept": "application/json" } });
+        if (!res.ok) return;
+        const d = await res.json();
+        const list = d.payments || [];
+
+        document.getElementById("payments-tbody").innerHTML = list.length ? list.map((p) => {
+          const isBankSlip = p.payment_type === "Bank Slip";
+          const slipLink = p.slip_url
+            ? `<a href="${esc(p.slip_url)}" target="_blank" rel="noopener" style="color:#2563eb;font-weight:600;">View Slip</a>`
+            : (p.card_last4 ? `Card •••• ${esc(p.card_last4)}` : esc(p.slip_filename || "—"));
+
+          const mailSent = sentMailIds.has(String(p.id));
+          let actionCell = "";
+          if (!isBankSlip) {
+            actionCell = `<span style="font-size:0.78rem;color:#64748b;">Auto-verified</span>`;
+          } else if (mailSent) {
+            actionCell = `<span class="status-badge sent">Sended</span>`;
+          } else {
+            actionCell = `
+              <button type="button" class="btn-sm soft-verify" data-pay-verify="${p.id}" data-pay-email="${esc(p.email || "")}" data-pay-biz="${esc(p.business_name)}" data-pay-month="${esc(p.payment_month)}" data-pay-amt="${p.amount}">Verify</button>
+              <button type="button" class="btn-sm soft-reject" data-pay-reject="${p.id}" data-pay-email="${esc(p.email || "")}" data-pay-biz="${esc(p.business_name)}" data-pay-month="${esc(p.payment_month)}" data-pay-amt="${p.amount}">Reject</button>
+            `;
+          }
+
+          return `
+            <tr>
+              <td><strong>${esc(p.business_name)}</strong><br><span style="font-size:0.76rem;color:#64748b;">${esc(p.email || "")}</span></td>
+              <td>${esc(p.payment_month)}</td>
+              <td>${fmtMoney(p.amount)}</td>
+              <td>${esc(p.payment_type)}</td>
+              <td>${slipLink}</td>
+              <td><span class="status-badge ${esc(p.status.toLowerCase())}">${esc(p.status)}</span></td>
+              <td>${actionCell}</td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="7">No payment records match this filter.</td></tr>`;
+      }
+
+      document.getElementById("pay-filter-month").addEventListener("change", () => {
+        document.getElementById("pay-filter-year").value = "";
+        loadPayments();
+        loadNotifications();
+      });
+      document.getElementById("pay-filter-year").addEventListener("change", () => {
+        if (document.getElementById("pay-filter-year").value) {
+          document.getElementById("pay-filter-month").value = "";
+        }
+        loadPayments();
+      });
+      document.getElementById("pay-clear-filter").addEventListener("click", () => {
+        document.getElementById("pay-filter-month").value = "";
+        document.getElementById("pay-filter-year").value = "";
+        loadPayments();
+      });
+
+      document.getElementById("payments-tbody").addEventListener("click", async (e) => {
+        const vBtn = e.target.closest("[data-pay-verify]");
+        if (vBtn) {
+          const id = vBtn.dataset.payVerify;
+          const to = vBtn.dataset.payEmail;
+          const biz = vBtn.dataset.payBiz;
+          const m = vBtn.dataset.payMonth;
+          const amt = Number(vBtn.dataset.payAmt || 0).toLocaleString("en-US", { minimumFractionDigits: 2 });
+
+          const res = await fetch(`/api/admin/payments/${id}/status`, {
+            method: "PUT", headers: jsonHeaders, body: JSON.stringify({ status: "Verified" }),
+          });
+          if (res.ok) {
+            const statusData = await res.json().catch(() => ({}));
+            const overCredit = Number(statusData.overpayment_credit || 0);
+            const remDue = Number(statusData.remaining_balance || 0);
+
+            dismissedKeys.add(`slip:${id}`);
+            saveDismissed();
+            loadPayments(); loadOverview(); loadNotifications();
+            pendingMailPaymentId = String(id);
+            document.getElementById("mail-to").value = to;
+            document.getElementById("mail-subject").value = `Payment Verified — ${biz} (${m})`;
+
+            let extraLine = "";
+            if (overCredit > 0) {
+              extraLine = `\n\nOverpayment Notice: Your verified payment exceeds the due commission. You have an overpayment credit of Rs. ${overCredit.toLocaleString("en-US", { minimumFractionDigits: 2 })}, which will be carried forward to reduce next month's commission automatically.`;
+            } else if (remDue > 0) {
+              extraLine = `\n\nRemaining Balance for ${m}: Rs. ${remDue.toLocaleString("en-US", { minimumFractionDigits: 2 })}.`;
+            }
+
+            document.getElementById("mail-body").value =
+              `Dear ${biz},\n\nYour bank slip payment of Rs. ${amt} for ${m} has been verified.${extraLine}\n\nRegards,\nSalesPilot Admin`;
+            document.getElementById("mail-to").scrollIntoView({ behavior: "smooth" });
+          }
+          return;
+        }
+
+        const rBtn = e.target.closest("[data-pay-reject]");
+        if (rBtn) {
+          const id = rBtn.dataset.payReject;
+          const to = rBtn.dataset.payEmail;
+          const biz = rBtn.dataset.payBiz;
+          const m = rBtn.dataset.payMonth;
+          const amt = Number(rBtn.dataset.payAmt || 0).toLocaleString("en-US", { minimumFractionDigits: 2 });
+
+          const res = await fetch(`/api/admin/payments/${id}/status`, {
+            method: "PUT", headers: jsonHeaders, body: JSON.stringify({ status: "Rejected" }),
+          });
+          if (res.ok) {
+            dismissedKeys.add(`slip:${id}`);
+            saveDismissed();
+            loadPayments(); loadOverview(); loadNotifications();
+            pendingMailPaymentId = String(id);
+            document.getElementById("mail-to").value = to;
+            document.getElementById("mail-subject").value = `Bank Slip Rejected — ${biz} (${m})`;
+            document.getElementById("mail-body").value = `Dear ${biz},\n\nYour bank slip payment of Rs. ${amt} for ${m} was rejected. Please upload a valid slip in your SalesPilot portal.\n\nRegards,\nSalesPilot Admin`;
+            document.getElementById("mail-to").scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      });
+
+      document.getElementById("admin-mail-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("mail-feedback");
+        fb.className = "feedback-msg show";
+        const file = document.getElementById("mail-file").files[0];
+        if (file && file.size > 4 * 1024 * 1024) {
+          fb.className = "feedback-msg show err";
+          fb.textContent = "The attachment must be 4 MB or smaller.";
+          return;
+        }
+        fb.textContent = "Sending email...";
+        const form = new FormData();
+        form.append("to", document.getElementById("mail-to").value.trim());
+        form.append("subject", document.getElementById("mail-subject").value.trim());
+        form.append("message", document.getElementById("mail-body").value.trim());
+        if (file) form.append("attachment", file);
+        const res = await fetch("/api/admin/mail/send", {
+          method: "POST", headers: { "Accept": "application/json" }, body: form,
+        });
+        const d = await res.json().catch(() => ({}));
+        fb.className = `feedback-msg show ${res.ok ? "ok" : "err"}`;
+        fb.textContent = d.message || "Could not send email.";
+        if (res.ok) {
+          if (pendingMailPaymentId) {
+            sentMailIds.add(pendingMailPaymentId);
+            saveSentMail();
+            pendingMailPaymentId = null;
+          }
+          e.target.reset();
+          loadPayments();
+        }
+      });
+
+      async function loadSettings() {
+        const res = await fetch("/api/admin/settings", { headers: { "Accept": "application/json" } });
+        if (!res.ok) return;
+        const d = await res.json();
+        const pct = d.commission_rate_pct ?? 2;
+        document.getElementById("setting-commission-pct").value = pct;
+        document.getElementById("cfg-admin-email").textContent = d.admin_email || "admin@salespilot.lk";
+        document.getElementById("cfg-comm-rate").textContent = `${pct}%`;
+        document.getElementById("cfg-db-name").textContent = d.database || "Aiven MySQL (defaultdb)";
+        document.getElementById("cfg-slip-store").textContent = d.slip_storage || "Cloudinary";
+      }
+
+      document.getElementById("commission-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fb = document.getElementById("commission-feedback");
+        fb.className = "feedback-msg show";
+        fb.textContent = "Saving commission rate...";
+        const res = await fetch("/api/admin/settings/commission", {
+          method: "PUT", headers: jsonHeaders,
+          body: JSON.stringify({
+            commission_rate_pct: parseFloat(document.getElementById("setting-commission-pct").value),
+            notify_customers: document.getElementById("setting-notify-customers").checked,
+          }),
+        });
+        const d = await res.json().catch(() => ({}));
+        fb.className = `feedback-msg show ${res.ok ? "ok" : "err"}`;
+        fb.textContent = d.message || "Could not update commission rate.";
+        if (res.ok) { loadSettings(); loadOverview(); }
+      });
+
+      document.getElementById("admin-signout-btn").addEventListener("click", async () => {
+        await fetch("/api/admin/logout", { method: "POST" });
+        window.location.href = "/admin";
+      });
+
+      (async () => {
+        sessionReadyPromise = (async () => {
+          const s = await fetch("/api/admin/session", { headers: { "Accept": "application/json" } });
+          if (s.status === 401) { window.location.href = "/admin"; return null; }
+          const sd = await s.json();
+          if (sd.admin_email) document.getElementById("admin-email-label").textContent = sd.admin_email;
+          if (sd.powerbi_url) {
+            powerBiUrl = sd.powerbi_url;
+            document.getElementById("cfg-pbi").textContent = "Connected";
+          }
+          return sd;
+        })();
+
+        await sessionReadyPromise;
+        loadOverview();
+        loadNotifications();
+      })();
+    })();
+  </script>
+  <script>
+    // Previous / Next buttons: 10 rows per page on each table
+    (function () {
+      const PER_PAGE = 10;
+      ["perf-tbody", "businesses-tbody", "payments-tbody"].forEach((id) => {
+        const tbody = document.getElementById(id);
+        if (!tbody) return;
+        let page = 1;
+        const bar = document.createElement("div");
+        bar.className = "pager";
+        bar.innerHTML = '<button type="button" class="btn-sm">&larr; Previous</button><span></span><button type="button" class="btn-sm">Next &rarr;</button>';
+        const table = tbody.closest("table");
+        const wrap = table.parentElement;
+        wrap.insertAdjacentElement("afterend", bar);
+        const [prev, next] = bar.querySelectorAll("button");
+        const label = bar.querySelector("span");
+
+        function draw() {
+          const rows = Array.from(tbody.rows);
+          const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+          page = Math.min(page, pages);
+          rows.forEach((row, i) => { row.hidden = i < (page - 1) * PER_PAGE || i >= page * PER_PAGE; });
+          bar.hidden = rows.length <= PER_PAGE;
+          label.textContent = `Page ${page} of ${pages}`;
+          prev.disabled = page === 1;
+          next.disabled = page === pages;
+        }
+
+        prev.addEventListener("click", () => { page -= 1; draw(); });
+        next.addEventListener("click", () => { page += 1; draw(); });
+        new MutationObserver(() => { page = 1; draw(); }).observe(tbody, { childList: true });
+        draw();
+      });
+    })();
+  </script>
+</body>
+</html>

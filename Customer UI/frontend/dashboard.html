@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalesPilot | Business Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="portal-body">
+
+  <!-- Topbar -->
+  <header class="portal-topbar">
+    <div class="portal-brand-col">
+      <a class="portal-brand" href="/dashboard">
+        <span class="portal-logo-box" aria-hidden="true">
+          <img class="portal-logo-img" src="logo.png" alt="SalesPilot Logo" onerror="this.style.display='none'">
+        </span>
+        <span>
+          <span class="portal-brand-title">Sales<span class="brand-flow-accent">Pilot</span></span>
+          <span class="portal-brand-sub">BUSINESS PORTAL</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="portal-topbar-main">
+      <div class="portal-topbar-heading" id="topbar-page-title">My Overview</div>
+      <div class="portal-topbar-right">
+        <span class="proto-pill"><span class="proto-dot"></span> Live Data</span>
+        <div class="live-clock-box" id="live-datetime">Loading time...</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="portal-shell">
+    <!-- Dark Workspace Sidebar -->
+    <aside class="portal-sidebar">
+      <div class="sidebar-top-group">
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+          <button type="button" class="nav-tab active" data-view="overview" id="nav-overview">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </span>
+            <span>My Overview</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-view="submit" id="nav-submit">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
+              </svg>
+            </span>
+            <span>Submit sales data</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-view="stock" id="nav-stock">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </span>
+            <span>My Stock</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-view="payments" id="nav-payments">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </span>
+            <span>Payments</span>
+          </button>
+
+          <button type="button" class="nav-tab" data-view="profile" id="nav-profile">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span>Profile overview</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-biz-card clickable-profile" id="sidebar-profile-trigger" title="Open Profile Overview">
+          <strong id="sidebar-biz-name">Loading...</strong>
+          <span id="sidebar-biz-sub">Loading owner...</span>
+        </div>
+        <button type="button" class="signout-btn" id="signout-btn">Sign Out</button>
+        <div class="sidebar-rights-note">© 2026 SalesPilot · All Rights Reserved</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="portal-main">
+
+      <!-- VIEW 1: MY OVERVIEW -->
+      <section class="view-panel active" id="view-overview">
+        <div class="overview-header-row">
+          <div class="overview-hero-copy">
+            <h1 class="welcome-title white-beam-text" id="welcome-heading">Welcome back</h1>
+            <p class="welcome-sub" id="welcome-subtitle">Private performance summary</p>
+          </div>
+          <aside class="last-login-box">
+            <span class="last-login-label">LAST LOGIN</span>
+            <strong id="last-login-value">Checking...</strong>
+            <small id="last-login-note">Current session active</small>
+          </aside>
+        </div>
+
+        <div class="report-launch-row">
+          <button type="button" class="report-launch-card" id="open-report-btn" aria-haspopup="dialog">
+            <span class="report-launch-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="6" y1="20" x2="6" y2="12"></line>
+                <line x1="12" y1="20" x2="12" y2="6"></line>
+                <line x1="18" y1="20" x2="18" y2="14"></line>
+              </svg>
+            </span>
+            <span class="report-launch-text">
+              <strong>View Sales Report</strong>
+              <small><span class="report-live-dot"></span> Power BI · Live dashboard</small>
+            </span>
+            <span class="report-launch-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="overview-summary-grid">
+          <article class="summary-card">
+            <span class="summary-kicker">SALES RECORDS</span>
+            <strong id="stat-sales-count">0 entries</strong>
+            <small id="stat-sales-month">Selected month: 0 entries</small>
+          </article>
+          <article class="summary-card">
+            <span class="summary-kicker">PURCHASE RECORDS</span>
+            <strong id="stat-purchase-count">0 entries</strong>
+            <small id="stat-purchase-month">Selected month: 0 entries</small>
+          </article>
+          <article class="summary-card">
+            <span class="summary-kicker">UNIQUE FIRM &amp; MONTH</span>
+            <strong class="accent-green">Firm Scoped</strong>
+            <small id="stat-biz-scope">ID #—</small>
+          </article>
+        </div>
+
+        <div class="monthly-table-card">
+          <div class="monthly-card-header">
+            <h3 style="margin:0;">Record History</h3>
+            <div class="month-filter-bar">
+              <label for="global-month-select" style="font-size:0.85rem;font-weight:600;">Filter Month:</label>
+              <input type="month" id="global-month-select" style="padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1;">
+              <button type="button" class="secondary-btn" id="clear-month-filter-btn" style="padding:5px 10px;font-size:0.8rem;">All Months</button>
+            </div>
+          </div>
+
+          <div class="category-switch-row history-tabs" role="group">
+            <button type="button" class="cat-pill active" data-history-type="sales" id="btn-history-sales">Sales</button>
+            <button type="button" class="cat-pill" data-history-type="purchase" id="btn-history-purchase">Purchase</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Product Name</th>
+                  <th>Qty</th>
+                  <th>Value (Rs.)</th>
+                  <th class="row-actions-col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="record-history-tbody">
+                <tr><td colspan="6">Loading records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar" id="history-pagination" hidden>
+            <span id="history-page-info">Page 1 of 1</span>
+            <div class="pagination-btns">
+              <button type="button" class="secondary-btn" id="history-prev-btn">← Previous</button>
+              <button type="button" class="secondary-btn" id="history-next-btn">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SUBMIT SALES DATA -->
+      <section class="view-panel" id="view-submit">
+        <div class="submit-top-header">
+          <h1 class="submit-main-title">Submit sales &amp; purchase data</h1>
+          <p class="submit-main-sub">Store records per firm &amp; month manually or via AI document extraction.</p>
+        </div>
+
+        <div class="mode-tabs-row" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="manual" id="tab-manual">Manual Data Entry</button>
+          <button type="button" class="mode-tab" data-mode="upload" id="tab-upload">Upload Document</button>
+        </div>
+
+        <!-- MANUAL ENTRY -->
+        <div class="mode-panel active" id="panel-manual">
+          <div class="entry-card">
+            <div class="entry-card-top">
+              <div>
+                <h2 class="entry-card-title" id="manual-card-title">Manual Sales Data Entry</h2>
+                <p class="entry-card-desc">Saved to your firm and reporting month (YYYY-MM) automatically from Date.</p>
+              </div>
+              <span class="entry-badge">Direct DB Entry</span>
+            </div>
+
+            <div class="category-switch-row" role="group">
+              <button type="button" class="cat-pill active" data-entry-type="sales" id="btn-type-sales">Sales</button>
+              <button type="button" class="cat-pill" data-entry-type="purchase" id="btn-type-purchase">Purchase</button>
+            </div>
+
+            <form id="manual-entry-form" class="entry-form-grid" novalidate>
+              <div class="field-group">
+                <label for="entry-date">Date (Sets Month)</label>
+                <input type="date" id="entry-date" name="date" required>
+              </div>
+
+              <div class="field-group">
+                <label for="entry-product-code">Product Code (Optional)</label>
+                <input type="text" id="entry-product-code" name="product_code" maxlength="40" placeholder="Leave blank to auto-number (1, 2, 3...)">
+              </div>
+
+              <div class="field-group">
+                <label for="entry-product-name">Product Name</label>
+                <input type="text" id="entry-product-name" name="product_name" placeholder="e.g., Organic Red Rice 5kg" required>
+              </div>
+
+              <div class="field-group">
+                <label for="entry-category">Product Category</label>
+                <select id="entry-category" name="product_category" required>
+                  <option value="">Select category</option>
+                  <option value="Grocery & Organic">Grocery &amp; Organic</option>
+                  <option value="Beverages & Dairy">Beverages &amp; Dairy</option>
+                  <option value="Household & Cleaning">Household &amp; Cleaning</option>
+                  <option value="Personal Care">Personal Care</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="entry-quantity">Quantity &amp; Measurement Scale</label>
+                <div class="qty-unit-row">
+                  <input type="number" id="entry-quantity" name="quantity" min="0.01" step="any" placeholder="e.g., 10" required>
+                  <select id="entry-unit" name="quantity_unit">
+                    <option value="pcs" selected>Whole (pcs)</option>
+                    <option value="kg">kg</option>
+                    <option value="g">g</option>
+                    <option value="m">m (length)</option>
+                    <option value="cm">cm (length)</option>
+                    <option value="l">l (litres)</option>
+                    <option value="ml">ml</option>
+                  </select>
+                </div>
+                <div class="stock-hint" id="stock-hint" role="status" aria-live="polite" hidden></div>
+              </div>
+
+              <div class="field-group">
+                <label for="entry-unit-price">Unit Price (Rs.)</label>
+                <input type="number" id="entry-unit-price" name="unit_price" min="0" step="0.01" placeholder="e.g., 1250.00" required>
+              </div>
+
+              <div class="field-group">
+                <label for="entry-total-preview">Estimated Total (Rs.)</label>
+                <input type="text" id="entry-total-preview" value="0.00" readonly>
+              </div>
+
+              <div class="field-group">
+                <label for="entry-note">Note (Optional)</label>
+                <input type="text" id="entry-note" name="note" placeholder="Optional note about this transaction...">
+              </div>
+
+              <div class="field-full feedback-box" id="manual-feedback" aria-live="polite"></div>
+
+              <div class="field-full form-actions-right">
+                <button type="submit" class="primary-submit-btn" id="manual-submit-btn">Submit Sales</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- UPLOAD DOCUMENT -->
+        <div class="mode-panel" id="panel-upload">
+          <div class="entry-card">
+            <div class="entry-card-top">
+              <div>
+                <h2 class="entry-card-title">Upload Document for AI Extraction</h2>
+                <p class="entry-card-desc">Extracts line items into exact columns for your firm.</p>
+              </div>
+              <span class="entry-badge ai-badge">AI Plugin Ready</span>
+            </div>
+
+            <div class="category-switch-row" role="group">
+              <button type="button" class="cat-pill active" data-doc-type="sales" id="btn-doc-sales">Sales Document</button>
+              <button type="button" class="cat-pill" data-doc-type="purchase" id="btn-doc-purchase">Purchase Document</button>
+            </div>
+
+            <form id="upload-doc-form" class="upload-form-stack" novalidate>
+              <div class="dropzone-box" id="dropzone-box">
+                <input type="file" id="doc-file-input" name="document" accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" hidden>
+                <div class="dropzone-text">
+                  <strong>Choose a file or drag &amp; drop here</strong>
+                  <span>Excel, PDF, DOC/DOCX, or Image files</span>
+                </div>
+                <button type="button" class="secondary-btn" id="browse-file-btn">Browse File</button>
+                <div class="selected-file-name" id="selected-file-name">No file selected</div>
+              </div>
+
+              <div class="field-group">
+                <label for="doc-note">Note (Optional)</label>
+                <input type="text" id="doc-note" name="note" placeholder="e.g., Monthly supplier invoice or counter ledger">
+              </div>
+
+              <div class="field-full feedback-box" id="upload-feedback" aria-live="polite"></div>
+
+              <div class="upload-actions-row">
+                <button type="button" class="secondary-btn" id="extract-ai-btn">Extract with AI</button>
+                <button type="submit" class="primary-submit-btn" id="send-extracted-btn">Send Extracted Data to Cloud DB</button>
+              </div>
+            </form>
+
+            <div class="extracted-preview-box" id="extracted-preview-box" hidden>
+              <div class="preview-header">
+                <h3>Extracted Data Preview <small style="font-weight:400;color:#64748b;">(check and edit any cell before saving)</small></h3>
+                <span id="extracted-row-count">0 rows</span>
+              </div>
+              <div class="table-wrap">
+                <table class="preview-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th><th>Code</th><th>Product Name</th><th>Category</th><th>Qty</th><th>Unit</th><th>Unit Price</th><th>Note</th><th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="extracted-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MY STOCK -->
+      <section class="view-panel" id="view-stock">
+        <div class="stock-card">
+          <div class="stock-card-top">
+            <div>
+              <h1 class="stock-title">My Stock Inventory</h1>
+              <p class="stock-sub">Stock = purchased quantity minus sold quantity for each product code.</p>
+            </div>
+            <button type="button" class="primary-submit-btn stock-add-btn" id="stock-add-btn">+ Add / Restock Product</button>
+          </div>
+
+          <div class="stock-toolbar">
+            <input type="text" id="stock-search" class="stock-search" placeholder="Search code or product name">
+            <select id="stock-status-filter" class="stock-filter">
+              <option value="all">All Stock Levels</option>
+              <option value="in_stock">In Stock</option>
+              <option value="low_stock">Low Stock</option>
+              <option value="out_of_stock">Out of Stock</option>
+            </select>
+            <span class="stock-count-pill" id="stock-count-pill">0 products tracked</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="preview-table stock-table">
+              <thead>
+                <tr>
+                  <th>Product Code</th><th>Product Name</th><th>Category</th><th>In Stock</th><th>Inventory Value</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="stock-tbody">
+                <tr><td colspan="6">Loading stock...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PAYMENTS -->
+      <section class="view-panel" id="view-payments">
+        <div class="entry-card" style="margin-bottom:20px;">
+          <div class="entry-card-top">
+            <div>
+              <h1 class="stock-title">Monthly Commission Payments</h1>
+              <p class="stock-sub" id="pay-rate-desc">2% of your monthly recorded sales, plus any carried balance or overpayment adjustment.</p>
+            </div>
+            <input type="month" id="pay-month-select" style="padding:7px 10px;border-radius:9px;border:1px solid #cbd5e1;">
+          </div>
+
+          <div class="overview-summary-grid" style="margin-top:0;margin-bottom:20px;">
+            <article class="summary-card">
+              <span class="summary-kicker">SALES FOR MONTH</span>
+              <strong id="pay-month-sales">Rs. 0.00</strong>
+              <small id="pay-curr-comm-sub">Month commission: Rs. 0.00</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-kicker" id="pay-adj-kicker">CARRIED BALANCE</span>
+              <strong id="pay-carried-val">Rs. 0.00</strong>
+              <small id="pay-paid-sub">Paid this month: Rs. 0.00</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-kicker" id="pay-due-kicker">NET COMMISSION DUE</span>
+              <strong class="accent-green" id="pay-commission-due">Rs. 0.00</strong>
+              <small id="pay-credit-sub">Credit for next month: Rs. 0.00</small>
+            </article>
+          </div>
+
+          <div class="category-switch-row" role="group">
+            <button type="button" class="cat-pill active" id="btn-pay-card-tab">Pay by Card</button>
+            <button type="button" class="cat-pill" id="btn-pay-slip-tab">Upload Bank Slip</button>
+          </div>
+
+          <!-- Card Form -->
+          <div id="pay-card-section">
+            <div class="pay-info-banner">
+              <strong>Demo / Sandbox Payment Mode:</strong> Card payments are automatically verified. If you pay a partial amount or exceed the due commission, your remaining balance or next-month credit is calculated automatically and emailed to you.
+            </div>
+            <form id="pay-card-form" class="entry-form-grid" novalidate>
+              <div class="field-group">
+                <label for="pay-card-amount">Amount (Rs.)</label>
+                <input type="number" id="pay-card-amount" step="0.01" min="0.01" required>
+              </div>
+              <div class="field-group">
+                <label for="pay-card-number">Card Number</label>
+                <input type="text" id="pay-card-number" placeholder="4532 1234 5678 9010" maxlength="19" required>
+              </div>
+              <div class="field-group">
+                <label for="pay-card-exp">Expiry (MM/YY)</label>
+                <input type="text" id="pay-card-exp" placeholder="08/28" maxlength="5" required>
+              </div>
+              <div class="field-group">
+                <label for="pay-card-cvv">CVV</label>
+                <input type="password" id="pay-card-cvv" placeholder="123" maxlength="4" required>
+              </div>
+              <div class="field-full feedback-box" id="pay-card-feedback"></div>
+              <div class="field-full form-actions-right">
+                <button type="submit" class="primary-submit-btn">Pay Now</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bank Slip Form -->
+          <div id="pay-slip-section" style="display:none;">
+            <div class="pay-info-banner">
+              <strong>Bank Transfer Details:</strong> Commercial Bank of Ceylon · Account Name: <strong>SalesPilot Retail Analytics</strong> · Account No: <strong>8001234567</strong> · Branch: Colombo Fort.<br>
+              Slips are stored securely on Cloudinary and reviewed by Admin.
+            </div>
+            <form id="pay-slip-form" class="entry-form-grid" novalidate>
+              <div class="field-group">
+                <label for="pay-slip-amount">Amount Paid (Rs.)</label>
+                <input type="number" id="pay-slip-amount" step="0.01" min="0.01" required>
+              </div>
+              <div class="field-group">
+                <label for="pay-slip-file">Bank Deposit / Transfer Slip (Image or PDF)</label>
+                <input type="file" id="pay-slip-file" accept=".png,.jpg,.jpeg,.webp,.pdf" required>
+              </div>
+              <div class="field-full feedback-box" id="pay-slip-feedback"></div>
+              <div class="field-full form-actions-right">
+                <button type="submit" class="primary-submit-btn">Upload Slip for Verification</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="monthly-table-card">
+          <div class="monthly-card-header">
+            <h3 style="margin:0;">My Payment History</h3>
+            <div class="month-filter-bar">
+              <label for="pay-history-year" style="font-size:0.84rem;font-weight:600;">Year:</label>
+              <select id="pay-history-year" style="padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1;">
+                <option value="">All Years</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time (Colombo)</th><th>Month</th><th>Amount (Rs.)</th><th>Method</th><th>Status</th><th>Slip</th>
+                </tr>
+              </thead>
+              <tbody id="customer-payments-tbody">
+                <tr><td colspan="6">Loading payments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PROFILE OVERVIEW -->
+      <section class="view-panel" id="view-profile">
+        <div class="profile-sketch-card">
+          <div class="profile-top-row">
+            <div>
+              <h1 style="margin:0;font-size:1.5rem;">Profile overview</h1>
+              <p style="margin:4px 0 0;color:#475569;font-size:0.9rem;">Update your shop name, owner name, gender, phone number, address, or password.</p>
+            </div>
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar-box" id="active-avatar-preview"></div>
+              <span class="avatar-cam-badge" aria-hidden="true">📷</span>
+            </div>
+          </div>
+
+          <form id="profile-edit-form" novalidate>
+            <div class="profile-grid">
+              <div class="field-group">
+                <label for="prof-owner-name">Owner Name</label>
+                <input type="text" id="prof-owner-name" required>
+              </div>
+              <div class="field-group">
+                <label for="prof-gender">Gender</label>
+                <select id="prof-gender">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="prof-biz-name">Shop / Business Name</label>
+                <input type="text" id="prof-biz-name" required>
+              </div>
+              <div class="field-group">
+                <label for="prof-phone">Phone Number (Unique)</label>
+                <input type="tel" id="prof-phone" required>
+              </div>
+              <div class="field-group">
+                <label for="prof-email">Email (Unique, Optional)</label>
+                <input type="email" id="prof-email">
+              </div>
+              <div class="field-group">
+                <label for="prof-new-password">New Password (Leave blank to keep current)</label>
+                <input type="password" id="prof-new-password" placeholder="At least 8 characters if changing">
+              </div>
+              <div class="field-group field-full">
+                <label for="prof-address">Store Address (Unique)</label>
+                <input type="text" id="prof-address" required>
+              </div>
+            </div>
+
+            <div class="feedback-box" id="profile-feedback" aria-live="polite" style="margin-top:14px;"></div>
+
+            <div class="form-actions-right" style="margin-top:18px;">
+              <button type="submit" class="primary-submit-btn" id="profile-change-btn">Save Profile Changes</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Edit record modal -->
+  <div class="edit-modal" id="edit-modal" role="dialog" aria-modal="true" hidden>
+    <div class="report-modal-backdrop" data-close-edit></div>
+    <div class="edit-modal-dialog">
+      <div class="report-modal-header">
+        <div>
+          <h2 class="report-modal-title" id="edit-modal-title">Edit record</h2>
+          <p class="report-modal-sub">Changes update your totals and stock right away.</p>
+        </div>
+        <button type="button" class="report-close-btn" data-close-edit aria-label="Close">×</button>
+      </div>
+      <form id="edit-entry-form" class="entry-form-grid edit-form" novalidate>
+        <div class="field-group"><label for="edit-date">Date</label><input type="date" id="edit-date" required></div>
+        <div class="field-group"><label for="edit-product-code">Product Code</label><input type="text" id="edit-product-code" maxlength="40"></div>
+        <div class="field-group"><label for="edit-product-name">Product Name</label><input type="text" id="edit-product-name" required></div>
+        <div class="field-group"><label for="edit-category">Product Category</label><select id="edit-category" required></select></div>
+        <div class="field-group">
+          <label for="edit-quantity">Quantity &amp; Unit</label>
+          <div class="qty-unit-row">
+            <input type="number" id="edit-quantity" min="0.01" step="any" required>
+            <select id="edit-unit">
+              <option value="pcs">Whole (pcs)</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="m">m</option>
+              <option value="cm">cm</option>
+              <option value="l">l</option>
+              <option value="ml">ml</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group"><label for="edit-unit-price">Unit Price</label><input type="number" id="edit-unit-price" min="0" step="0.01" required></div>
+        <div class="field-group"><label for="edit-total-preview">Total</label><input type="text" id="edit-total-preview" value="0.00" readonly></div>
+        <div class="field-group"><label for="edit-note">Note (Optional)</label><input type="text" id="edit-note"></div>
+        <div class="field-full feedback-box" id="edit-feedback" aria-live="polite"></div>
+        <div class="field-full form-actions-right edit-actions">
+          <button type="button" class="secondary-btn" data-close-edit>Cancel</button>
+          <button type="submit" class="primary-submit-btn" id="edit-save-btn">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Power BI report modal -->
+  <div class="report-modal" id="report-modal" role="dialog" aria-modal="true" hidden>
+    <div class="report-modal-backdrop" data-close-report></div>
+    <div class="report-modal-dialog">
+      <div class="report-modal-header">
+        <div>
+          <h2 class="report-modal-title">Sales Dashboard Report</h2>
+          <p class="report-modal-sub">Sign in with your Microsoft account if asked. Use <strong>Export → PDF</strong> in the report bar to download.</p>
+        </div>
+        <div class="report-modal-actions">
+          <a class="secondary-btn report-newtab-btn" id="report-newtab-link" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <button type="button" class="report-close-btn" data-close-report aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="report-frame-wrap">
+        <iframe id="report-iframe" title="SalesPilot Sales Dashboard" frameborder="0" allowfullscreen="true"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Power BI secure embed
+    (function () {
+      const POWERBI_EMBED_URL = "https://app.powerbi.com/reportEmbed?reportId=385b1dc3-e1fc-4fa6-970c-d63870de590b&autoAuth=true&ctid=44e3cf94-19c9-4e32-96c3-14f5bf01391a&actionBarEnabled=true&filterPaneEnabled=false&navContentPaneEnabled=false";
+      const modal = document.getElementById("report-modal");
+      const iframe = document.getElementById("report-iframe");
+      const openBtn = document.getElementById("open-report-btn");
+      const newTabLink = document.getElementById("report-newtab-link");
+
+      async function getBusinessId() {
+        if (Number.isInteger(window.spBusinessId)) return window.spBusinessId;
+        const res = await fetch("/api/dashboard/me", { headers: { "Accept": "application/json" } });
+        if (res.status === 401) { window.location.href = "/#login"; return null; }
+        const data = await res.json();
+        const id = Number(data && data.business && data.business.id);
+        return Number.isInteger(id) ? id : null;
+      }
+
+      openBtn.addEventListener("click", async () => {
+        if (!iframe.src) {
+          const businessId = await getBusinessId();
+          if (businessId === null) return;
+          const url = `${POWERBI_EMBED_URL}&filter=${encodeURIComponent(`Businesses/id eq ${businessId}`)}`;
+          iframe.src = url;
+          newTabLink.href = url;
+        }
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+      });
+
+      const closeReport = () => { modal.hidden = true; document.body.style.overflow = ""; };
+      modal.querySelectorAll("[data-close-report]").forEach((el) => el.addEventListener("click", closeReport));
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const DEFAULT_CARTOON_AVATAR = `<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="38" fill="#dbeafe"/><circle cx="40" cy="33" r="14" fill="#fdba74"/><path d="M26 29c2-10 26-10 28 0-4-4-24-4-28 0z" fill="#1e293b"/><circle cx="35" cy="33" r="2" fill="#0f172a"/><circle cx="45" cy="33" r="2" fill="#0f172a"/><path d="M36 39q4 4 8 0" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 68c2-13 12-19 22-19s20 6 22 19" fill="#0284c7"/></svg>`;
+      document.getElementById("active-avatar-preview").innerHTML = DEFAULT_CARTOON_AVATAR;
+
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const fmtMoney = (n) => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const jsonHeaders = { "Content-Type": "application/json", "Accept": "application/json" };
+
+      function formatColomboTime(rawTs) {
+        if (!rawTs) return "—";
+        const iso = String(rawTs).trim().replace(" ", "T") + "Z";
+        const parsed = new Date(iso);
+        if (Number.isNaN(parsed.getTime())) return String(rawTs);
+        return parsed.toLocaleString("en-CA", {
+          timeZone: "Asia/Colombo",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        });
+      }
+
+      let activeManualType = "sales";
+      let activeDocType = "sales";
+      let extractedRows = [];
+      let activeHistoryType = "sales";
+      let historyPage = 1;
+      let historyRows = [];
+      let stockProducts = [];
+      let filterMonthActive = false;
+
+      function updateLiveClock() {
+        const now = new Date();
+        const d = now.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+        const t = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("live-datetime").innerHTML = `<span class="clock-pulse">●</span> <span>${d}</span> <span class="clock-sep">|</span> <strong>${t}</strong>`;
+      }
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+
+      const nowObj = new Date();
+      const currentMonthStr = `${nowObj.getFullYear()}-${String(nowObj.getMonth() + 1).padStart(2, "0")}`;
+      const globalMonthInput = document.getElementById("global-month-select");
+      globalMonthInput.value = currentMonthStr;
+
+      const dateInput = document.getElementById("entry-date");
+      dateInput.value = `${currentMonthStr}-${String(nowObj.getDate()).padStart(2, "0")}`;
+      dateInput.addEventListener("change", () => {
+        if (dateInput.value && dateInput.value.length >= 7) {
+          globalMonthInput.value = dateInput.value.slice(0, 7);
+          filterMonthActive = true;
+        }
+      });
+
+      globalMonthInput.addEventListener("change", () => {
+        filterMonthActive = Boolean(globalMonthInput.value);
+        historyPage = 1;
+        loadWorkspaceData();
+      });
+
+      document.getElementById("clear-month-filter-btn").addEventListener("click", () => {
+        filterMonthActive = false;
+        historyPage = 1;
+        loadRecordHistory();
+      });
+
+      // Navigation
+      const VIEW_TITLES = {
+        overview: "My Overview",
+        submit: "Submit sales data",
+        stock: "My Stock",
+        payments: "Payments",
+        profile: "Profile overview"
+      };
+      const navButtons = document.querySelectorAll(".nav-tab[data-view]");
+      const viewPanels = document.querySelectorAll(".view-panel");
+
+      function switchView(viewName) {
+        navButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.view === viewName));
+        viewPanels.forEach((p) => p.classList.toggle("active", p.id === `view-${viewName}`));
+        document.getElementById("topbar-page-title").textContent = VIEW_TITLES[viewName] || "My Overview";
+        if (viewName === "stock") loadStock();
+        if (viewName === "payments") loadCustomerPayments();
+      }
+      navButtons.forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+      document.getElementById("sidebar-profile-trigger").addEventListener("click", () => switchView("profile"));
+
+      // Submit Mode Tabs
+      const modeTabs = document.querySelectorAll(".mode-tab[data-mode]");
+      const modePanels = { manual: document.getElementById("panel-manual"), upload: document.getElementById("panel-upload") };
+      modeTabs.forEach((tab) => tab.addEventListener("click", () => {
+        modeTabs.forEach((t) => t.classList.toggle("active", t === tab));
+        Object.keys(modePanels).forEach((k) => modePanels[k].classList.toggle("active", k === tab.dataset.mode));
+      }));
+
+      // Manual Sales / Purchase Toggle
+      function setManualType(type) {
+        activeManualType = type;
+        document.getElementById("btn-type-sales").classList.toggle("active", type === "sales");
+        document.getElementById("btn-type-purchase").classList.toggle("active", type === "purchase");
+        const label = type === "sales" ? "Sales" : "Purchase";
+        document.getElementById("manual-submit-btn").textContent = `Submit ${label}`;
+        document.getElementById("manual-card-title").textContent = `Manual ${label} Data Entry`;
+        updateStockHint();
+      }
+      document.getElementById("btn-type-sales").addEventListener("click", () => setManualType("sales"));
+      document.getElementById("btn-type-purchase").addEventListener("click", () => setManualType("purchase"));
+
+      const qtyInput = document.getElementById("entry-quantity");
+      const unitSelect = document.getElementById("entry-unit");
+      const priceInput = document.getElementById("entry-unit-price");
+      const totalPreview = document.getElementById("entry-total-preview");
+      const refreshTotalPreview = () => { totalPreview.value = ((parseFloat(qtyInput.value) || 0) * (parseFloat(priceInput.value) || 0)).toFixed(2); };
+      qtyInput.addEventListener("input", refreshTotalPreview);
+      priceInput.addEventListener("input", refreshTotalPreview);
+
+      // Live Stock Hint
+      let stockHintTimer = null;
+      async function updateStockHint() {
+        const hintEl = document.getElementById("stock-hint");
+        const code = document.getElementById("entry-product-code").value.trim();
+        const name = document.getElementById("entry-product-name").value.trim();
+        const qty = parseFloat(qtyInput.value) || 0;
+        if (activeManualType !== "sales" || (!code && !name)) { hintEl.hidden = true; return; }
+        try {
+          const params = new URLSearchParams({ product_code: code, product_name: name, quantity: String(qty), quantity_unit: unitSelect.value });
+          const res = await fetch(`/api/entries/stock-check?${params.toString()}`, { headers: { "Accept": "application/json" } });
+          if (!res.ok) return;
+          const d = await res.json();
+          hintEl.className = `stock-hint ${d.kind || "ok"}`;
+          hintEl.textContent = d.message || "";
+          hintEl.hidden = !d.message;
+        } catch (err) { hintEl.hidden = true; }
+      }
+      ["entry-product-code", "entry-product-name", "entry-quantity", "entry-unit"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => { clearTimeout(stockHintTimer); stockHintTimer = setTimeout(updateStockHint, 250); });
+        document.getElementById(id).addEventListener("change", updateStockHint);
+      });
+
+      function showFeedback(elId, type, message) {
+        const box = document.getElementById(elId);
+        if (!box) return;
+        box.className = `field-full feedback-box visible ${type}`;
+        box.textContent = message;
+      }
+
+      // Manual Submit
+      document.getElementById("manual-entry-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const chosenDate = dateInput.value;
+        const payload = {
+          entry_type: activeManualType,
+          date: chosenDate,
+          entry_month: chosenDate ? chosenDate.slice(0, 7) : currentMonthStr,
+          product_code: document.getElementById("entry-product-code").value.trim(),
+          product_name: document.getElementById("entry-product-name").value.trim(),
+          quantity: parseFloat(qtyInput.value),
+          quantity_unit: unitSelect.value,
+          product_category: document.getElementById("entry-category").value,
+          unit_price: parseFloat(priceInput.value),
+          note: document.getElementById("entry-note").value.trim()
+        };
+        if (!payload.date || !payload.product_name || !payload.quantity || !payload.product_category || Number.isNaN(payload.unit_price)) {
+          showFeedback("manual-feedback", "error", "Please fill in all required fields.");
+          return;
+        }
+        const send = (body) => fetch("/api/entries/manual", { method: "POST", headers: jsonHeaders, body: JSON.stringify(body) });
+        let res = await send(payload);
+        let data = await res.json().catch(() => ({}));
+        if (res.status === 409 && data.needs_confirm) {
+          if (!window.confirm(`${data.message}\n\nSave this sale anyway?`)) return;
+          res = await send({ ...payload, confirm_oversell: true });
+          data = await res.json().catch(() => ({}));
+        }
+        showFeedback("manual-feedback", res.ok ? "success" : "error", data.message || "Could not save record.");
+        if (res.ok) {
+          document.getElementById("entry-product-code").value = "";
+          document.getElementById("entry-product-name").value = "";
+          qtyInput.value = ""; priceInput.value = "";
+          document.getElementById("entry-note").value = "";
+          refreshTotalPreview(); updateStockHint(); loadWorkspaceData();
+        }
+      });
+
+      // Document AI Upload
+      const fileInput = document.getElementById("doc-file-input");
+      document.getElementById("btn-doc-sales").addEventListener("click", () => { activeDocType = "sales"; document.getElementById("btn-doc-sales").classList.add("active"); document.getElementById("btn-doc-purchase").classList.remove("active"); });
+      document.getElementById("btn-doc-purchase").addEventListener("click", () => { activeDocType = "purchase"; document.getElementById("btn-doc-purchase").classList.add("active"); document.getElementById("btn-doc-sales").classList.remove("active"); });
+      document.getElementById("browse-file-btn").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        const f = fileInput.files && fileInput.files[0];
+        document.getElementById("selected-file-name").textContent = f ? `${f.name} (${(f.size / 1024).toFixed(1)} KB)` : "No file selected";
+      });
+
+      function renderExtractedTable(rows) {
+        extractedRows = rows || [];
+        const cell = (i, f, type, extra = "") =>
+          `<input class="ex-input" data-i="${i}" data-f="${f}" type="${type}" value="${esc(extractedRows[i][f] ?? "")}" ${extra}>`;
+        document.getElementById("extracted-tbody").innerHTML = extractedRows.map((r, i) => `
+          <tr>
+            <td>${cell(i, "date", "date")}</td>
+            <td>${cell(i, "product_code", "text", 'style="width:70px" placeholder="auto"')}</td>
+            <td>${cell(i, "product_name", "text")}</td>
+            <td>${cell(i, "product_category", "text")}</td>
+            <td>${cell(i, "quantity", "number", 'min="0" step="any" style="width:80px"')}</td>
+            <td>${cell(i, "quantity_unit", "text", 'style="width:60px"')}</td>
+            <td>${cell(i, "unit_price", "number", 'min="0" step="any" style="width:100px"')}</td>
+            <td>${cell(i, "note", "text")}</td>
+            <td><button type="button" class="row-btn row-btn-danger" data-del="${i}" title="Remove this row">Delete</button></td>
+          </tr>
+        `).join("");
+        document.getElementById("extracted-row-count").textContent = `${extractedRows.length} rows`;
+        document.getElementById("extracted-preview-box").hidden = !extractedRows.length;
+      }
+
+      // Edit cells / delete rows in the AI preview before saving
+      document.getElementById("extracted-tbody").addEventListener("input", (e) => {
+        const el = e.target.closest(".ex-input");
+        if (!el) return;
+        const row = extractedRows[Number(el.dataset.i)];
+        if (!row) return;
+        const f = el.dataset.f;
+        row[f] = (f === "quantity" || f === "unit_price") ? el.value : el.value;
+        if (f === "date" && /^\d{4}-\d{2}-\d{2}$/.test(el.value)) row.entry_month = el.value.slice(0, 7);
+      });
+      document.getElementById("extracted-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del]");
+        if (!btn) return;
+        extractedRows.splice(Number(btn.dataset.del), 1);
+        renderExtractedTable(extractedRows);
+      });
+
+      document.getElementById("extract-ai-btn").addEventListener("click", async () => {
+        const f = fileInput.files && fileInput.files[0];
+        if (!f) { showFeedback("upload-feedback", "error", "Please select a file first."); return; }
+        const fd = new FormData();
+        fd.append("document", f); fd.append("entry_type", activeDocType);
+        fd.append("entry_month", globalMonthInput.value || currentMonthStr);
+        fd.append("note", document.getElementById("doc-note").value || "");
+        showFeedback("upload-feedback", "info", "Running AI document extraction...");
+        const res = await fetch("/api/entries/extract-ai", { method: "POST", body: fd });
+        const d = await res.json().catch(() => ({}));
+        renderExtractedTable(res.ok ? d.rows : []);
+        showFeedback("upload-feedback", res.ok ? "success" : "error", d.message || "AI extraction failed.");
+      });
+
+      document.getElementById("upload-doc-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!extractedRows.length) { showFeedback("upload-feedback", "error", "Extract with AI first."); return; }
+        const bad = extractedRows.findIndex((r) => !String(r.product_name || "").trim() || !(Number(r.quantity) > 0) || !(Number(r.unit_price) >= 0) || String(r.unit_price ?? "") === "");
+        if (bad !== -1) { showFeedback("upload-feedback", "error", `Row ${bad + 1}: product name, quantity (> 0) and unit price are required.`); return; }
+        const sendBulk = (extra = {}) => fetch("/api/entries/bulk", {
+          method: "POST", headers: jsonHeaders,
+          body: JSON.stringify({ entry_type: activeDocType, entry_month: globalMonthInput.value || currentMonthStr, rows: extractedRows, ...extra })
+        });
+        let res = await sendBulk();
+        let d = await res.json().catch(() => ({}));
+        if (res.status === 409 && d.needs_confirm) {
+          if (!window.confirm(`${d.message}\n\nSave these sales anyway?`)) return;
+          res = await sendBulk({ confirm_oversell: true });
+          d = await res.json().catch(() => ({}));
+        }
+        showFeedback("upload-feedback", res.ok ? "success" : "error", d.message || "Save failed.");
+        if (res.ok) { renderExtractedTable([]); fileInput.value = ""; document.getElementById("selected-file-name").textContent = "No file selected"; loadWorkspaceData(); }
+      });
+
+      // Record History + Pagination
+      document.getElementById("btn-history-sales").addEventListener("click", () => { activeHistoryType = "sales"; historyPage = 1; document.getElementById("btn-history-sales").classList.add("active"); document.getElementById("btn-history-purchase").classList.remove("active"); loadRecordHistory(); });
+      document.getElementById("btn-history-purchase").addEventListener("click", () => { activeHistoryType = "purchase"; historyPage = 1; document.getElementById("btn-history-purchase").classList.add("active"); document.getElementById("btn-history-sales").classList.remove("active"); loadRecordHistory(); });
+      document.getElementById("history-prev-btn").addEventListener("click", () => { if (historyPage > 1) { historyPage--; loadRecordHistory(); } });
+      document.getElementById("history-next-btn").addEventListener("click", () => { historyPage++; loadRecordHistory(); });
+
+      async function loadRecordHistory() {
+        const tbody = document.getElementById("record-history-tbody");
+        const targetMonth = filterMonthActive ? globalMonthInput.value : "";
+        const params = new URLSearchParams({ type: activeHistoryType, page: String(historyPage), page_size: "10" });
+        if (targetMonth) params.set("month", targetMonth);
+        const res = await fetch(`/api/dashboard/records?${params.toString()}`, { headers: { "Accept": "application/json" } });
+        if (res.status === 401) { window.location.href = "/#login"; return; }
+        const data = await res.json();
+        historyRows = data.records || [];
+
+        if (!historyRows.length) {
+          tbody.innerHTML = `<tr><td colspan="6">No ${activeHistoryType} records found.</td></tr>`;
+        } else {
+          tbody.innerHTML = historyRows.map((r) => `
+            <tr>
+              <td>${esc(r.date)}</td>
+              <td>${esc(r.category)}</td>
+              <td>${esc(r.product_name)}</td>
+              <td>${esc(r.quantity)} ${esc(r.quantity_unit || "pcs")}</td>
+              <td>${fmtMoney(r.value)}</td>
+              <td class="row-actions-cell">
+                <button type="button" class="row-btn" data-act="edit" data-id="${r.id}">Edit</button>
+                <button type="button" class="row-btn row-btn-danger" data-act="delete" data-id="${r.id}">Delete</button>
+              </td>
+            </tr>
+          `).join("");
+        }
+
+        const pagBar = document.getElementById("history-pagination");
+        pagBar.hidden = (data.pages || 1) <= 1;
+        document.getElementById("history-page-info").textContent = `Page ${data.page} of ${data.pages} (${data.total} records)`;
+        document.getElementById("history-prev-btn").disabled = data.page <= 1;
+        document.getElementById("history-next-btn").disabled = data.page >= data.pages;
+      }
+
+      // Edit / Delete Modal
+      let editingRecord = null;
+      const editModal = document.getElementById("edit-modal");
+      const editQty = document.getElementById("edit-quantity");
+      const editPrice = document.getElementById("edit-unit-price");
+      const refreshEditTotal = () => { document.getElementById("edit-total-preview").value = ((parseFloat(editQty.value) || 0) * (parseFloat(editPrice.value) || 0)).toFixed(2); };
+      editQty.addEventListener("input", refreshEditTotal);
+      editPrice.addEventListener("input", refreshEditTotal);
+      editModal.querySelectorAll("[data-close-edit]").forEach((el) => el.addEventListener("click", () => { editModal.hidden = true; editingRecord = null; }));
+
+      document.getElementById("record-history-tbody").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        const row = historyRows.find((r) => String(r.id) === btn.dataset.id);
+        if (!row) return;
+        if (btn.dataset.act === "edit") {
+          editingRecord = { type: activeHistoryType, id: row.id };
+          const catSelect = document.getElementById("edit-category");
+          catSelect.innerHTML = document.getElementById("entry-category").innerHTML;
+          catSelect.value = row.category || "";
+          document.getElementById("edit-date").value = row.date || "";
+          document.getElementById("edit-product-code").value = row.product_code || "";
+          document.getElementById("edit-product-name").value = row.product_name || "";
+          editQty.value = row.quantity;
+          document.getElementById("edit-unit").value = row.quantity_unit || "pcs";
+          editPrice.value = row.unit_price;
+          document.getElementById("edit-note").value = row.note || "";
+          refreshEditTotal();
+          editModal.hidden = false;
+        } else if (btn.dataset.act === "delete") {
+          if (!window.confirm(`Delete ${row.product_name}?`)) return;
+          const res = await fetch(`/api/entries/${activeHistoryType}/${row.id}`, { method: "DELETE" });
+          if (res.ok) loadWorkspaceData();
+        }
+      });
+
+      document.getElementById("edit-entry-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!editingRecord) return;
+        const payload = {
+          date: document.getElementById("edit-date").value,
+          product_code: document.getElementById("edit-product-code").value.trim(),
+          product_name: document.getElementById("edit-product-name").value.trim(),
+          product_category: document.getElementById("edit-category").value,
+          quantity: parseFloat(editQty.value),
+          quantity_unit: document.getElementById("edit-unit").value,
+          unit_price: parseFloat(editPrice.value),
+          note: document.getElementById("edit-note").value.trim()
+        };
+        const res = await fetch(`/api/entries/${editingRecord.type}/${editingRecord.id}`, { method: "PUT", headers: jsonHeaders, body: JSON.stringify(payload) });
+        const d = await res.json().catch(() => ({}));
+        if (res.ok) { editModal.hidden = true; loadWorkspaceData(); }
+        else showFeedback("edit-feedback", "error", d.message || "Update failed.");
+      });
+
+      // Stock
+      const STATUS_LABELS = { in_stock: "In Stock", low_stock: "Low Stock", out_of_stock: "Out of Stock" };
+      function renderStock() {
+        const tbody = document.getElementById("stock-tbody");
+        const term = document.getElementById("stock-search").value.trim().toLowerCase();
+        const st = document.getElementById("stock-status-filter").value;
+        const rows = stockProducts.filter((p) => (!term || String(p.product_code).toLowerCase().includes(term) || String(p.product_name).toLowerCase().includes(term)) && (st === "all" || p.status === st));
+        document.getElementById("stock-count-pill").textContent = `${stockProducts.length} products tracked`;
+        tbody.innerHTML = rows.length ? rows.map((p) => `
+          <tr>
+            <td class="stock-code">${esc(p.product_code)}</td>
+            <td><strong>${esc(p.product_name)}</strong></td>
+            <td>${esc(p.category)}</td>
+            <td><strong>${esc(p.in_stock)} ${esc(p.unit || "pcs")}</strong></td>
+            <td>Rs. ${fmtMoney(p.inventory_value)}</td>
+            <td><span class="stock-badge ${esc(p.status)}">${STATUS_LABELS[p.status] || ""}</span></td>
+          </tr>
+        `).join("") : `<tr><td colspan="6">No stock records found.</td></tr>`;
+      }
+      async function loadStock() {
+        const res = await fetch("/api/dashboard/stock", { headers: { "Accept": "application/json" } });
+        if (!res.ok) return;
+        stockProducts = (await res.json()).products || [];
+        renderStock();
+      }
+      document.getElementById("stock-search").addEventListener("input", renderStock);
+      document.getElementById("stock-status-filter").addEventListener("change", renderStock);
+      document.getElementById("stock-add-btn").addEventListener("click", () => { switchView("submit"); setManualType("purchase"); });
+
+      // Payments
+      const payMonthInput = document.getElementById("pay-month-select");
+      const payYearSelect = document.getElementById("pay-history-year");
+      payMonthInput.value = currentMonthStr;
+
+      document.getElementById("btn-pay-card-tab").addEventListener("click", () => {
+        document.getElementById("btn-pay-card-tab").classList.add("active");
+        document.getElementById("btn-pay-slip-tab").classList.remove("active");
+        document.getElementById("pay-card-section").style.display = "block";
+        document.getElementById("pay-slip-section").style.display = "none";
+      });
+      document.getElementById("btn-pay-slip-tab").addEventListener("click", () => {
+        document.getElementById("btn-pay-slip-tab").classList.add("active");
+        document.getElementById("btn-pay-card-tab").classList.remove("active");
+        document.getElementById("pay-card-section").style.display = "none";
+        document.getElementById("pay-slip-section").style.display = "block";
+      });
+
+      async function loadCustomerPayments() {
+        const m = payMonthInput.value || currentMonthStr;
+        const y = payYearSelect.value || "";
+        const params = new URLSearchParams({ month: m });
+        if (y) params.set("year", y);
+        const res = await fetch(`/api/dashboard/payments?${params.toString()}`, { headers: { "Accept": "application/json" } });
+        if (!res.ok) return;
+        const d = await res.json();
+
+        const pct = d.commission_rate_pct ?? 2;
+        document.getElementById("pay-rate-desc").textContent =
+          `${pct}% of your monthly recorded sales, adjusted for prior unpaid balance or overpayment credit.`;
+        document.getElementById("pay-month-sales").textContent = "Rs. " + fmtMoney(d.month_sales);
+        document.getElementById("pay-curr-comm-sub").textContent = `Month commission (${pct}%): Rs. ${fmtMoney(d.current_commission)}`;
+
+        if ((d.overpayment_credit || 0) > 0) {
+          document.getElementById("pay-adj-kicker").textContent = "OVERPAYMENT CREDIT";
+          document.getElementById("pay-carried-val").textContent = "- Rs. " + fmtMoney(d.overpayment_credit);
+        } else {
+          document.getElementById("pay-adj-kicker").textContent = "CARRIED BALANCE";
+          document.getElementById("pay-carried-val").textContent = "Rs. " + fmtMoney(d.carried_balance);
+        }
+        document.getElementById("pay-paid-sub").textContent = `Paid this month: Rs. ${fmtMoney(d.paid_this_month)}`;
+        document.getElementById("pay-commission-due").textContent = "Rs. " + fmtMoney(d.commission_due);
+        document.getElementById("pay-credit-sub").textContent = `Next-month overpayment credit: Rs. ${fmtMoney(d.remaining_credit)}`;
+
+        const suggested = d.commission_due > 0 ? d.commission_due : "";
+        document.getElementById("pay-card-amount").value = suggested;
+        document.getElementById("pay-slip-amount").value = suggested;
+
+        const list = d.payments || [];
+        document.getElementById("customer-payments-tbody").innerHTML = list.length ? list.map((p) => {
+          const slipCell = p.slip_url
+            ? `<a href="${esc(p.slip_url)}" target="_blank" rel="noopener" class="row-btn" style="text-decoration:none;display:inline-block;">View Slip</a>`
+            : "—";
+          return `
+            <tr>
+              <td>${esc(formatColomboTime(p.created_at))}</td>
+              <td>${esc(p.payment_month)}</td>
+              <td>Rs. ${fmtMoney(p.amount)}</td>
+              <td>${esc(p.payment_type)}</td>
+              <td><span class="pay-badge ${esc(p.status.toLowerCase())}">${esc(p.status)}</span></td>
+              <td>${slipCell}</td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="6">No payments recorded yet.</td></tr>`;
+      }
+      payMonthInput.addEventListener("change", loadCustomerPayments);
+      payYearSelect.addEventListener("change", loadCustomerPayments);
+
+      document.getElementById("pay-card-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showFeedback("pay-card-feedback", "info", "Processing card payment...");
+        const res = await fetch("/api/dashboard/payments/card", {
+          method: "POST", headers: jsonHeaders,
+          body: JSON.stringify({
+            payment_month: payMonthInput.value || currentMonthStr,
+            amount: document.getElementById("pay-card-amount").value,
+            card_number: document.getElementById("pay-card-number").value,
+          }),
+        });
+        const d = await res.json().catch(() => ({}));
+        showFeedback("pay-card-feedback", res.ok ? "success" : "error", d.message || "Payment failed.");
+        if (res.ok) { e.target.reset(); loadCustomerPayments(); }
+      });
+
+      document.getElementById("pay-slip-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const file = document.getElementById("pay-slip-file").files[0];
+        if (!file) { showFeedback("pay-slip-feedback", "error", "Please select a slip image or PDF."); return; }
+        showFeedback("pay-slip-feedback", "info", "Uploading bank slip...");
+        const fd = new FormData();
+        fd.append("payment_month", payMonthInput.value || currentMonthStr);
+        fd.append("amount", document.getElementById("pay-slip-amount").value);
+        fd.append("slip", file);
+        const res = await fetch("/api/dashboard/payments/slip", { method: "POST", body: fd });
+        const d = await res.json().catch(() => ({}));
+        showFeedback("pay-slip-feedback", res.ok ? "success" : "error", d.message || "Upload failed.");
+        if (res.ok) { e.target.reset(); loadCustomerPayments(); }
+      });
+
+      // Profile Update
+      document.getElementById("profile-edit-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showFeedback("profile-feedback", "info", "Saving profile changes...");
+        const res = await fetch("/api/dashboard/profile", {
+          method: "PUT", headers: jsonHeaders,
+          body: JSON.stringify({
+            owner_name: document.getElementById("prof-owner-name").value.trim(),
+            gender: document.getElementById("prof-gender").value,
+            business_name: document.getElementById("prof-biz-name").value.trim(),
+            phone: document.getElementById("prof-phone").value.trim(),
+            email: document.getElementById("prof-email").value.trim(),
+            store_address: document.getElementById("prof-address").value.trim(),
+            new_password: document.getElementById("prof-new-password").value,
+            avatar_style: "cartoon_1"
+          })
+        });
+        const d = await res.json().catch(() => ({}));
+        showFeedback("profile-feedback", res.ok ? "success" : "error", d.message || "Could not update profile.");
+        if (res.ok) { document.getElementById("prof-new-password").value = ""; loadWorkspaceData(); }
+      });
+
+      document.getElementById("signout-btn").addEventListener("click", async () => {
+        try { await fetch("/api/logout", { method: "POST" }); }
+        finally { window.location.href = "/#login"; }
+      });
+
+      async function loadWorkspaceData() {
+        const res = await fetch(`/api/dashboard/me?month=${encodeURIComponent(globalMonthInput.value || currentMonthStr)}`, { headers: { "Accept": "application/json" } });
+        if (res.status === 401) { window.location.href = "/#login"; return; }
+        const data = await res.json();
+        if (!res.ok || !data.business) return;
+
+        const b = data.business;
+        window.spBusinessId = Number(b.id);
+        document.title = `SalesPilot Portal | ${b.business_name}`;
+        document.getElementById("sidebar-biz-name").textContent = b.business_name;
+        document.getElementById("sidebar-biz-sub").textContent = b.owner_name;
+        document.getElementById("welcome-heading").textContent = `Welcome back, ${b.owner_name}`;
+        document.getElementById("welcome-subtitle").textContent = `Private performance summary for ${b.business_name}`;
+        document.getElementById("stat-biz-scope").textContent = `Firm ID #${b.id}`;
+
+        document.getElementById("prof-owner-name").value = b.owner_name || "";
+        document.getElementById("prof-gender").value = b.gender || "Prefer not to say";
+        document.getElementById("prof-biz-name").value = b.business_name || "";
+        document.getElementById("prof-phone").value = b.phone || "";
+        document.getElementById("prof-email").value = b.email || "";
+        document.getElementById("prof-address").value = b.store_address || "";
+
+        document.getElementById("last-login-value").textContent = b.last_login_at || new Date().toLocaleString();
+        document.getElementById("stat-sales-count").textContent = `${data.sales_count || 0} entries`;
+        document.getElementById("stat-purchase-count").textContent = `${data.purchase_count || 0} entries`;
+        if (data.month_summary) {
+          document.getElementById("stat-sales-month").textContent = `${globalMonthInput.value}: ${data.month_summary.sales_count} entries (Rs. ${fmtMoney(data.month_summary.sales_total)})`;
+          document.getElementById("stat-purchase-month").textContent = `${globalMonthInput.value}: ${data.month_summary.purchase_count} entries (Rs. ${fmtMoney(data.month_summary.purchase_total)})`;
+        }
+        loadRecordHistory();
+        loadStock();
+      }
+
+      loadWorkspaceData();
+    })();
+  </script>
+</body>
+</html>
